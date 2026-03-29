@@ -1,0 +1,1945 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBCS Insurance Mastery Question Lab: Medicare, Medicaid & SEP</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f4ff;
+  --card: #ffffff;
+  --primary: #4f46e5;
+  --primary-light: #818cf8;
+  --secondary: #0ea5e9;
+  --accent: #f59e0b;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warn: #f97316;
+  --purple: #8b5cf6;
+  --pink: #ec4899;
+  --teal: #14b8a6;
+  --text: #1e1b4b;
+  --muted: #6b7280;
+  --border: #e0e7ff;
+  --shadow: 0 4px 24px rgba(79,70,229,0.10);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+h1,h2,h3,.badge-label{font-family:'Sora',sans-serif}
+
+/* HEADER */
+.site-header{background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 40%,#0ea5e9 100%);color:#fff;padding:18px 24px 14px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(79,70,229,0.3)}
+.header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.site-title{font-size:clamp(1rem,2.5vw,1.25rem);font-weight:800;letter-spacing:-0.5px;line-height:1.2}
+.site-title span{color:#fbbf24}
+.stats-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.stat-pill{background:rgba(255,255,255,0.15);border-radius:50px;padding:6px 14px;font-size:0.82rem;font-weight:600;display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,0.25)}
+.stat-pill .icon{font-size:1rem}
+#streak-display{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff}
+
+/* NAV TABS */
+.tab-nav{background:#fff;border-bottom:2px solid var(--border);position:sticky;top:76px;z-index:90;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.tab-nav::-webkit-scrollbar{display:none}
+.tab-list{display:flex;padding:0 16px;max-width:1100px;margin:0 auto;gap:4px}
+.tab-btn{font-family:'Sora',sans-serif;font-size:0.78rem;font-weight:600;padding:14px 14px;border:none;background:none;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;transition:all 0.2s;white-space:nowrap;position:relative}
+.tab-btn:hover{color:var(--primary)}
+.tab-btn.active{color:var(--primary);border-bottom-color:var(--primary)}
+.tab-btn .tab-num{font-size:0.65rem;background:var(--border);color:var(--primary);border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;margin-right:5px}
+.tab-btn.active .tab-num{background:var(--primary);color:#fff}
+
+/* MAIN */
+.main{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
+.tab-section{display:none;animation:fadeIn 0.35s ease}
+.tab-section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTION HERO */
+.section-hero{background:linear-gradient(135deg,var(--primary) 0%,var(--purple) 100%);color:#fff;border-radius:20px;padding:28px 32px;margin-bottom:28px;position:relative;overflow:hidden}
+.section-hero::before{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;background:rgba(255,255,255,0.08);border-radius:50%}
+.section-hero h2{font-size:clamp(1.3rem,3vw,1.8rem);font-weight:800;margin-bottom:6px}
+.section-hero p{opacity:0.88;font-size:0.95rem;max-width:560px}
+.section-hero .hero-icon{font-size:3rem;position:absolute;right:32px;top:50%;transform:translateY(-50%);opacity:0.25}
+
+/* PROGRESS BAR */
+.progress-wrap{margin-bottom:24px}
+.progress-label{display:flex;justify-content:space-between;font-size:0.82rem;color:var(--muted);margin-bottom:6px;font-weight:600}
+.progress-bar{background:#e0e7ff;border-radius:50px;height:10px;overflow:hidden}
+.progress-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--primary),var(--secondary));transition:width 0.6s cubic-bezier(0.34,1.56,0.64,1)}
+
+/* CONCEPT CARD */
+.concept-card{background:var(--card);border-radius:var(--radius);padding:22px 24px;margin-bottom:20px;box-shadow:var(--shadow);border-left:5px solid var(--primary)}
+.concept-card.teal{border-left-color:var(--teal)}
+.concept-card.amber{border-left-color:var(--accent)}
+.concept-card.pink{border-left-color:var(--pink)}
+.concept-card.green{border-left-color:var(--success)}
+.concept-card h3{font-size:1rem;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.concept-card p,.concept-card li{font-size:0.9rem;line-height:1.65;color:#374151}
+.concept-card ul{padding-left:18px;margin-top:6px}
+.concept-card li{margin-bottom:4px}
+.mini-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.85rem}
+.mini-table th{background:var(--primary);color:#fff;padding:8px 12px;text-align:left}
+.mini-table td{padding:8px 12px;border-bottom:1px solid var(--border)}
+.mini-table tr:nth-child(even) td{background:#f8f9ff}
+
+/* QUESTION CARD */
+.q-card{background:var(--card);border-radius:var(--radius);padding:24px;margin-bottom:20px;box-shadow:var(--shadow);border-top:4px solid var(--primary);position:relative}
+.q-card.understanding{border-top-color:var(--secondary)}
+.q-card.application{border-top-color:var(--success)}
+.q-card.analysis{border-top-color:var(--purple)}
+.q-card.warmup{border-top-color:var(--accent)}
+.q-meta{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.q-tag{font-size:0.7rem;font-weight:700;padding:3px 10px;border-radius:50px;letter-spacing:0.5px;text-transform:uppercase}
+.q-tag.recognition{background:#e0e7ff;color:var(--primary)}
+.q-tag.understanding{background:#e0f2fe;color:#0369a1}
+.q-tag.application{background:#d1fae5;color:#065f46}
+.q-tag.analysis{background:#ede9fe;color:#5b21b6}
+.q-tag.warmup{background:#fef3c7;color:#92400e}
+.q-num{font-size:0.7rem;color:var(--muted);font-weight:600}
+.q-text{font-size:1rem;font-weight:600;margin-bottom:16px;line-height:1.5;color:var(--text)}
+.q-scenario{background:#f0f4ff;border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:0.88rem;color:#374151;border-left:3px solid var(--primary);font-style:italic}
+
+/* ANSWER OPTIONS */
+.options{display:flex;flex-direction:column;gap:10px}
+.opt-btn{background:#f8f9ff;border:2px solid var(--border);border-radius:var(--radius-sm);padding:13px 18px;font-size:0.9rem;cursor:pointer;text-align:left;transition:all 0.2s;font-family:'DM Sans',sans-serif;color:var(--text);font-weight:500;display:flex;align-items:center;gap:10px}
+.opt-btn .opt-letter{width:26px;height:26px;background:var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:var(--primary);flex-shrink:0;transition:all 0.2s}
+.opt-btn:hover:not(:disabled){background:#eef0ff;border-color:var(--primary-light);transform:translateX(4px)}
+.opt-btn.correct{background:#d1fae5;border-color:var(--success);color:#064e3b}
+.opt-btn.correct .opt-letter{background:var(--success);color:#fff}
+.opt-btn.wrong{background:#fee2e2;border-color:var(--danger);color:#7f1d1d}
+.opt-btn.wrong .opt-letter{background:var(--danger);color:#fff}
+.opt-btn.revealed{background:#ede9fe;border-color:var(--purple)}
+.opt-btn:disabled{cursor:default}
+
+/* RATIONALE */
+.rationale{background:linear-gradient(135deg,#f0fdf4,#ecfdf5);border-radius:var(--radius-sm);padding:16px 18px;margin-top:16px;display:none;border-left:4px solid var(--success);animation:fadeIn 0.3s ease}
+.rationale.show{display:block}
+.rationale.wrong-r{background:linear-gradient(135deg,#fff7ed,#fef3c7);border-left-color:var(--warn)}
+.rationale h4{font-size:0.82rem;font-weight:700;color:var(--success);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px}
+.rationale.wrong-r h4{color:var(--warn)}
+.rationale p{font-size:0.88rem;color:#374151;line-height:1.6}
+.rationale .wrong-why{margin-top:10px;padding-top:10px;border-top:1px dashed #a7f3d0}
+.rationale .wrong-why h5{font-size:0.78rem;font-weight:700;color:var(--muted);margin-bottom:4px}
+
+/* SCORE POPUP */
+.score-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:#fff;border-radius:20px;padding:32px;text-align:center;z-index:1000;box-shadow:0 20px 60px rgba(0,0,0,0.2);min-width:260px;transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1)}
+.score-popup.show{transform:translate(-50%,-50%) scale(1)}
+.score-popup .popup-icon{font-size:3.5rem;margin-bottom:12px}
+.score-popup h3{font-family:'Sora',sans-serif;font-size:1.3rem;margin-bottom:6px}
+.score-popup .pts{font-size:2rem;font-weight:800;color:var(--primary)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:999;display:none}
+.overlay.show{display:block}
+
+/* BADGES */
+.badges-grid{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.badge-card{background:#fff;border-radius:var(--radius-sm);padding:14px 18px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);border:2px solid var(--border);min-width:200px;transition:all 0.3s}
+.badge-card.earned{border-color:var(--accent);background:linear-gradient(135deg,#fffbeb,#fef3c7)}
+.badge-card .badge-icon{font-size:2rem}
+.badge-card .badge-info .badge-label{font-size:0.82rem;font-weight:700}
+.badge-card .badge-info .badge-desc{font-size:0.72rem;color:var(--muted)}
+.badge-card.locked{opacity:0.45;filter:grayscale(1)}
+
+/* SECTION DIVIDER */
+.divider{display:flex;align-items:center;gap:14px;margin:28px 0}
+.divider-line{flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--border))}
+.divider-label{font-family:'Sora',sans-serif;font-size:0.78rem;font-weight:700;color:var(--primary);background:#fff;padding:6px 16px;border-radius:50px;border:2px solid var(--border);white-space:nowrap}
+
+/* STREAK BANNER */
+.streak-banner{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;border-radius:var(--radius-sm);padding:12px 18px;text-align:center;font-weight:700;font-size:0.9rem;margin-bottom:16px;display:none;animation:bounce 0.5s}
+.streak-banner.show{display:block}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+/* LEVEL UP */
+.level-bar-wrap{background:#fff;border-radius:var(--radius-sm);padding:16px 20px;margin-bottom:20px;box-shadow:var(--shadow)}
+.level-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.level-label{font-weight:700;font-size:0.9rem;color:var(--primary)}
+.xp-label{font-size:0.8rem;color:var(--muted)}
+.level-bar{background:#e0e7ff;border-radius:50px;height:12px;overflow:hidden}
+.level-fill{height:100%;background:linear-gradient(90deg,#4f46e5,#ec4899);border-radius:50px;transition:width 0.8s cubic-bezier(0.34,1.56,0.64,1)}
+
+/* NEXT BTN */
+.next-btn{margin-top:14px;background:linear-gradient(135deg,var(--primary),var(--purple));color:#fff;border:none;border-radius:var(--radius-sm);padding:12px 24px;font-family:'Sora',sans-serif;font-weight:700;font-size:0.88rem;cursor:pointer;display:none;transition:transform 0.2s}
+.next-btn.show{display:inline-flex;align-items:center;gap:8px}
+.next-btn:hover{transform:scale(1.03)}
+
+/* CATEGORY LABELS */
+.cat-label{display:inline-flex;align-items:center;gap:6px;font-family:'Sora',sans-serif;font-size:0.85rem;font-weight:700;color:var(--primary);background:#e0e7ff;padding:6px 14px;border-radius:50px;margin:20px 0 14px}
+
+/* INFO CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:var(--bg);border:1.5px solid var(--border);border-radius:50px;padding:5px 14px;font-size:0.8rem;font-weight:600;color:var(--text)}
+.chip.blue{border-color:var(--secondary);color:var(--secondary);background:#e0f2fe}
+.chip.green{border-color:var(--success);color:#065f46;background:#d1fae5}
+.chip.amber{border-color:var(--accent);color:#92400e;background:#fef3c7}
+.chip.purple{border-color:var(--purple);color:#5b21b6;background:#ede9fe}
+.chip.red{border-color:var(--danger);color:#7f1d1d;background:#fee2e2}
+
+/* COMPARISON TABLE */
+.compare-table{width:100%;border-collapse:collapse;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:16px 0;font-size:0.85rem}
+.compare-table thead{background:linear-gradient(135deg,var(--primary),var(--purple));color:#fff}
+.compare-table th{padding:12px 16px;text-align:left;font-family:'Sora',sans-serif;font-weight:700}
+.compare-table td{padding:11px 16px;border-bottom:1px solid var(--border)}
+.compare-table tr:nth-child(even) td{background:#f8f9ff}
+.compare-table .highlight{font-weight:700;color:var(--primary)}
+
+/* MASTERY TRACKER */
+.mastery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:16px 0}
+.mastery-item{background:#fff;border-radius:var(--radius-sm);padding:14px;text-align:center;box-shadow:var(--shadow)}
+.mastery-item .m-icon{font-size:1.8rem;margin-bottom:6px}
+.mastery-item .m-label{font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:6px}
+.mastery-item .m-bar{background:#e0e7ff;border-radius:50px;height:6px}
+.mastery-item .m-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--primary),var(--secondary));transition:width 1s ease}
+.mastery-item .m-pct{font-size:0.75rem;color:var(--muted);margin-top:4px}
+
+/* CORRECT ANIMATION */
+@keyframes correctPop{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+.correct-anim{animation:correctPop 0.4s ease}
+
+/* FOOTER */
+.site-footer{background:linear-gradient(135deg,#1e1b4b,#312e81);color:#a5b4fc;text-align:center;padding:20px;font-size:0.82rem;margin-top:40px}
+.site-footer strong{color:#fff}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .site-title{font-size:0.9rem}
+  .stats-bar{gap:8px}
+  .stat-pill{padding:5px 10px;font-size:0.75rem}
+  .section-hero{padding:20px 18px}
+  .section-hero .hero-icon{display:none}
+  .q-text{font-size:0.92rem}
+  .opt-btn{font-size:0.85rem;padding:11px 14px}
+  .compare-table{font-size:0.78rem}
+}
+
+/* SPECIAL HIGHLIGHT BOX */
+.highlight-box{background:linear-gradient(135deg,#ede9fe,#ddd6fe);border-radius:var(--radius-sm);padding:14px 18px;border-left:4px solid var(--purple);margin:12px 0}
+.highlight-box h4{font-size:0.85rem;font-weight:700;color:#5b21b6;margin-bottom:6px}
+.highlight-box p,.highlight-box li{font-size:0.85rem;color:#374151}
+.highlight-box ul{padding-left:16px}
+
+.warning-box{background:linear-gradient(135deg,#fff7ed,#fef3c7);border-radius:var(--radius-sm);padding:14px 18px;border-left:4px solid var(--warn);margin:12px 0}
+.warning-box h4{font-size:0.85rem;font-weight:700;color:#9a3412;margin-bottom:6px}
+.warning-box p{font-size:0.85rem;color:#374151}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="site-title">🏥 CBCS <span>Insurance Mastery</span> Question Lab<br><small style="font-size:0.7rem;opacity:0.8">Medicare · Medicaid · SEP — Part 1 of 2</small></div>
+    <div class="stats-bar">
+      <div class="stat-pill" id="score-display"><span class="icon">⭐</span><span id="score-val">0</span> pts</div>
+      <div class="stat-pill" id="streak-display"><span class="icon">🔥</span><span id="streak-val">0</span> streak</div>
+      <div class="stat-pill"><span class="icon">✅</span><span id="correct-val">0</span>/<span id="total-val">0</span></div>
+      <div class="stat-pill"><span class="icon">🏅</span><span id="badge-count">0</span> badges</div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV TABS -->
+<nav class="tab-nav">
+  <div class="tab-list">
+    <button class="tab-btn active" onclick="showTab(0)"><span class="tab-num">1</span>Prior Knowledge</button>
+    <button class="tab-btn" onclick="showTab(1)"><span class="tab-num">2</span>Insurance Foundations</button>
+    <button class="tab-btn" onclick="showTab(2)"><span class="tab-num">3</span>Medicare Mastery</button>
+    <button class="tab-btn" onclick="showTab(3)"><span class="tab-num">4</span>Medicaid & Gov</button>
+    <button class="tab-btn" onclick="showTab(4)"><span class="tab-num">5</span>High-Yield CBCS</button>
+  </div>
+</nav>
+
+<!-- OVERLAY & POPUP -->
+<div class="overlay" id="overlay" onclick="closePopup()"></div>
+<div class="score-popup" id="scorePopup">
+  <div class="popup-icon" id="popup-icon">🎉</div>
+  <h3 id="popup-title">Correct!</h3>
+  <div class="pts" id="popup-pts">+10 pts</div>
+  <p id="popup-msg" style="font-size:0.85rem;color:#6b7280;margin-top:6px"></p>
+  <button onclick="closePopup()" style="margin-top:16px;background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-family:'Sora',sans-serif;font-weight:700;cursor:pointer">Continue →</button>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ============================================================ -->
+<!-- TAB 1: PRIOR KNOWLEDGE WARM-UP -->
+<!-- ============================================================ -->
+<section class="tab-section active" id="tab-0">
+  <div class="section-hero">
+    <h2>🧠 Prior Knowledge Warm-Up</h2>
+    <p>Let's find out what you already know before we teach anything. Answer honestly — there's no penalty for guessing!</p>
+    <div class="hero-icon">💡</div>
+  </div>
+
+  <div class="level-bar-wrap">
+    <div class="level-info"><span class="level-label">🎮 Level 1 — Beginner Biller</span><span class="xp-label" id="xp-label-0">0 / 120 XP</span></div>
+    <div class="level-bar"><div class="level-fill" id="xp-fill-0" style="width:0%"></div></div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Section Progress</span><span id="prog-0">0 / 12 questions</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill-0" style="width:0%"></div></div>
+  </div>
+
+  <div class="streak-banner" id="streak-banner">🔥 HOT STREAK! Bonus +5 pts!</div>
+
+  <!-- PK Q1 -->
+  <div class="q-card warmup" id="pk-q1">
+    <div class="q-meta"><span class="q-tag warmup">Prior Knowledge</span><span class="q-num">Q1 of 12</span></div>
+    <div class="q-text">Which of the following is an example of a GOVERNMENT-sponsored health insurance program?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('pk-q1',0,false,'pk-q1-r','pk-q1-n')"><span class="opt-letter">A</span>BlueCross BlueShield</button>
+      <button class="opt-btn" onclick="answerQ('pk-q1',1,true,'pk-q1-r','pk-q1-n')"><span class="opt-letter">B</span>Medicare</button>
+      <button class="opt-btn" onclick="answerQ('pk-q1',2,false,'pk-q1-r','pk-q1-n')"><span class="opt-letter">C</span>Cigna</button>
+      <button class="opt-btn" onclick="answerQ('pk-q1',3,false,'pk-q1-r','pk-q1-n')"><span class="opt-letter">D</span>Aetna</button>
+    </div>
+    <div class="rationale" id="pk-q1-r">
+      <h4>✅ Correct! Medicare is a Federal Program</h4>
+      <p>Medicare is a <strong>federal government</strong> health insurance program. BlueCross BlueShield, Cigna, and Aetna are all <strong>commercial/private</strong> insurers. Knowing this distinction is foundational for the CBCS exam — billing workflows differ significantly between government and private payers.</p>
+    </div>
+    <button class="next-btn" id="pk-q1-n" onclick="scrollToNext('pk-q2')">Next Question →</button>
+  </div>
+
+  <!-- PK Q2 -->
+  <div class="q-card warmup" id="pk-q2">
+    <div class="q-meta"><span class="q-tag warmup">Prior Knowledge</span><span class="q-num">Q2 of 12</span></div>
+    <div class="q-text">What do you think is the PRIMARY purpose of health insurance?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('pk-q2',0,false,'pk-q2-r','pk-q2-n')"><span class="opt-letter">A</span>To make hospitals profitable</button>
+      <button class="opt-btn" onclick="answerQ('pk-q2',1,false,'pk-q2-r','pk-q2-n')"><span class="opt-letter">B</span>To eliminate all patient costs</button>
+      <button class="opt-btn" onclick="answerQ('pk-q2',2,true,'pk-q2-r','pk-q2-n')"><span class="opt-letter">C</span>To spread financial risk and reduce catastrophic medical costs for individuals</button>
+      <button class="opt-btn" onclick="answerQ('pk-q2',3,false,'pk-q2-r','pk-q2-n')"><span class="opt-letter">D</span>To provide free care to all citizens</button>
+    </div>
+    <div class="rationale" id="pk-q2-r">
+      <h4>✅ Risk Pooling Is the Core Concept</h4>
+      <p>Insurance exists to <strong>pool risk</strong> — spreading the financial burden of healthcare across many people so no single individual faces catastrophic costs alone. It does NOT eliminate all costs (patients still pay deductibles, copays, etc.) and it does not guarantee profit or universal free care.</p>
+    </div>
+    <button class="next-btn" id="pk-q2-n" onclick="scrollToNext('pk-q3')">Next Question →</button>
+  </div>
+
+  <!-- PK Q3 -->
+  <div class="q-card warmup" id="pk-q3">
+    <div class="q-meta"><span class="q-tag warmup">Prior Knowledge</span><span class="q-num">Q3 of 12</span></div>
+    <div class="q-text">Who do you think Medicare is primarily designed to cover? (Select the BEST answer)</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('pk-q3',0,false,'pk-q3-r','pk-q3-n')"><span class="opt-letter">A</span>Low-income adults and children</button>
+      <button class="opt-btn" onclick="answerQ('pk-q3',1,true,'pk-q3-r','pk-q3-n')"><span class="opt-letter">B</span>People 65+ and certain individuals with disabilities or ESRD</button>
+      <button class="opt-btn" onclick="answerQ('pk-q3',2,false,'pk-q3-r','pk-q3-n')"><span class="opt-letter">C</span>Military veterans and their families</button>
+      <button class="opt-btn" onclick="answerQ('pk-q3',3,false,'pk-q3-r','pk-q3-n')"><span class="opt-letter">D</span>Employees of large corporations</button>
+    </div>
+    <div class="rationale" id="pk-q3-r">
+      <h4>✅ Medicare's Core Eligibility</h4>
+      <p>Medicare primarily serves <strong>people 65 and older</strong>, plus younger people with certain <strong>disabilities</strong>, <strong>End-Stage Renal Disease (ESRD)</strong>, or ALS. Low-income coverage → Medicaid. Military → TRICARE/VA. Employer-based → commercial insurance. These distinctions are HEAVILY tested on the CBCS.</p>
+    </div>
+    <button class="next-btn" id="pk-q3-n" onclick="scrollToNext('pk-q4')">Next Question →</button>
+  </div>
+
+  <!-- PK Q4 -->
+  <div class="q-card warmup" id="pk-q4">
+    <div class="q-meta"><span class="q-tag warmup">Prior Knowledge</span><span class="q-num">Q4 of 12</span></div>
+    <div class="q-text">Who do you think Medicaid is designed to cover?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('pk-q4',0,false,'pk-q4-r','pk-q4-n')"><span class="opt-letter">A</span>Employees over age 50</button>
+      <button class="opt-btn" onclick="answerQ('pk-q4',1,false,'pk-q4-r','pk-q4-n')"><span class="opt-letter">B</span>All US citizens automatically</button>
+      <button class="opt-btn" onclick="answerQ('pk-q4',2,true,'pk-q4-r','pk-q4-n')"><span class="opt-letter">C</span>Low-income individuals and families who meet state eligibility criteria</button>
+      <button class="opt-btn" onclick="answerQ('pk-q4',3,false,'pk-q4-r','pk-q4-n')"><span class="opt-letter">D</span>Only pregnant women</button>
+    </div>
+    <div class="rationale" id="pk-q4-r">
+      <h4>✅ Medicaid = Means-Tested</h4>
+      <p>Medicaid is a <strong>means-tested</strong> program — eligibility is based on <strong>income and other factors</strong> set by each state. It is not automatic, not age-restricted, and covers a broad population including low-income adults, children, pregnant women, elderly, and people with disabilities.</p>
+    </div>
+    <button class="next-btn" id="pk-q4-n" onclick="scrollToNext('pk-q5')">Next Question →</button>
+  </div>
+
+  <!-- PK Q5 -->
+  <div class="q-card warmup" id="pk-q5">
+    <div class="q-meta"><span class="q-tag warmup">Prior Knowledge</span><span class="q-num">Q5 of 12</span></div>
+    <div class="q-text">What do you think happens if a Medicare-eligible patient MISSES their Initial Enrollment Period (IEP)?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('pk-q5',0,false,'pk-q5-r','pk-q5-n')"><span class="opt-letter">A</span>Nothing — they can enroll anytime without penalty</button>
+      <button class="opt-btn" onclick="answerQ('pk-q5',1,true,'pk-q5-r','pk-q5-n')"><span class="opt-letter">B</span>They may face late enrollment penalties and delayed coverage</button>
+      <button class="opt-btn" onclick="answerQ('pk-q5',2,false,'pk-q5-r','pk-q5-n')"><span class="opt-letter">C</span>They automatically receive coverage after 90 days</button>
+      <button class="opt-btn" onclick="answerQ('pk-q5',3,false,'pk-q5-r','pk-q5-n')"><span class="opt-letter">D</span>Their employer is required to cover them instead</button>
+    </div>
+    <div class="rationale" id="pk-q5-r">
+      <h4>✅ Late Enrollment = Permanent Penalty</h4>
+      <p>Missing the IEP can result in <strong>permanent premium penalties</strong> for Part B (10% per 12-month period of delayed enrollment) and limited enrollment windows thereafter. This is a critical concept — billing specialists must understand enrollment timing to explain patient situations accurately.</p>
+    </div>
+    <button class="next-btn" id="pk-q5-n" onclick="scrollToNext('pk-q6')">Next Question →</button>
+  </div>
+
+  <!-- PK Q6 -->
+  <div class="q-card warmup" id="pk-q6">
+    <div class="q-meta"><span class="q-tag warmup">Prior Knowledge</span><span class="q-num">Q6 of 12</span></div>
+    <div class="q-text">What is the difference between a DEDUCTIBLE and a COPAY?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('pk-q6',0,false,'pk-q6-r','pk-q6-n')"><span class="opt-letter">A</span>They mean the same thing — both are flat fees per visit</button>
+      <button class="opt-btn" onclick="answerQ('pk-q6',1,false,'pk-q6-r','pk-q6-n')"><span class="opt-letter">B</span>A copay is annual; a deductible is per visit</button>
+      <button class="opt-btn" onclick="answerQ('pk-q6',2,true,'pk-q6-r','pk-q6-n')"><span class="opt-letter">C</span>A deductible is an annual amount paid before insurance kicks in; a copay is a fixed amount per visit</button>
+      <button class="opt-btn" onclick="answerQ('pk-q6',3,false,'pk-q6-r','pk-q6-n')"><span class="opt-letter">D</span>A deductible applies only to prescriptions; a copay is for hospital stays</button>
+    </div>
+    <div class="rationale" id="pk-q6-r">
+      <h4>✅ Deductible vs. Copay — A CBCS Staple</h4>
+      <p>The <strong>deductible</strong> is the annual amount a patient must pay OUT OF POCKET before the insurance plan begins paying. A <strong>copay</strong> is a fixed dollar amount per visit/service (e.g., $20 per office visit). Both are forms of patient financial responsibility — critical for accurate billing.</p>
+    </div>
+    <button class="next-btn" id="pk-q6-n" onclick="scrollToNext('pk-q7')">Next Question →</button>
+  </div>
+
+  <!-- PK Q7 -->
+  <div class="q-card warmup" id="pk-q7">
+    <div class="q-meta"><span class="q-tag warmup">Prior Knowledge</span><span class="q-num">Q7 of 12</span></div>
+    <div class="q-text">A patient shows up with BOTH Medicare and Medicaid. Which pays FIRST?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('pk-q7',0,false,'pk-q7-r','pk-q7-n')"><span class="opt-letter">A</span>Medicaid always pays first as the state program</button>
+      <button class="opt-btn" onclick="answerQ('pk-q7',1,true,'pk-q7-r','pk-q7-n')"><span class="opt-letter">B</span>Medicare pays first; Medicaid is always the payer of last resort</button>
+      <button class="opt-btn" onclick="answerQ('pk-q7',2,false,'pk-q7-r','pk-q7-n')"><span class="opt-letter">C</span>The patient chooses which pays first</button>
+      <button class="opt-btn" onclick="answerQ('pk-q7',3,false,'pk-q7-r','pk-q7-n')"><span class="opt-letter">D</span>Neither pays — the patient must pay out of pocket</button>
+    </div>
+    <div class="rationale" id="pk-q7-r">
+      <h4>✅ Medicaid = Always Last Resort</h4>
+      <p>When a patient has both Medicare and Medicaid (called a <strong>"dual eligible"</strong>), <strong>Medicare ALWAYS pays first</strong>. Medicaid is the <strong>payer of last resort</strong> — it picks up remaining costs after all other insurance pays. This is one of the most tested COB (Coordination of Benefits) concepts on the CBCS.</p>
+    </div>
+    <button class="next-btn" id="pk-q7-n" onclick="scrollToNext('pk-q8')">Next Question →</button>
+  </div>
+
+  <!-- PK Q8 -->
+  <div class="q-card warmup" id="pk-q8">
+    <div class="q-meta"><span class="q-tag warmup">Prior Knowledge</span><span class="q-num">Q8 of 12</span></div>
+    <div class="q-text">What is a PREMIUM in health insurance?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('pk-q8',0,false,'pk-q8-r','pk-q8-n')"><span class="opt-letter">A</span>The amount paid per visit at the time of service</button>
+      <button class="opt-btn" onclick="answerQ('pk-q8',1,false,'pk-q8-r','pk-q8-n')"><span class="opt-letter">B</span>The amount deducted before insurance applies</button>
+      <button class="opt-btn" onclick="answerQ('pk-q8',2,true,'pk-q8-r','pk-q8-n')"><span class="opt-letter">C</span>The regular (usually monthly) payment made to maintain insurance coverage</button>
+      <button class="opt-btn" onclick="answerQ('pk-q8',3,false,'pk-q8-r','pk-q8-n')"><span class="opt-letter">D</span>A bonus paid by the insurer for low claims</button>
+    </div>
+    <div class="rationale" id="pk-q8-r">
+      <h4>✅ Premium = Cost of Coverage Itself</h4>
+      <p>The <strong>premium</strong> is the monthly (or periodic) cost paid to <em>keep</em> the insurance policy active — separate from what you pay when you actually use healthcare. Think of it as the "subscription fee." It must be paid regardless of whether services are used.</p>
+    </div>
+    <button class="next-btn" id="pk-q8-n" onclick="scrollToNext('pk-q9')">Next Question →</button>
+  </div>
+
+  <!-- PK Q9 -->
+  <div class="q-card warmup" id="pk-q9">
+    <div class="q-meta"><span class="q-tag warmup">Prior Knowledge</span><span class="q-num">Q9 of 12</span></div>
+    <div class="q-text">True or False: An Advance Beneficiary Notice (ABN) is used to notify Medicare patients that a service may NOT be covered.</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('pk-q9',0,true,'pk-q9-r','pk-q9-n')"><span class="opt-letter">A</span>TRUE — the ABN warns patients before a service that Medicare may not cover it</button>
+      <button class="opt-btn" onclick="answerQ('pk-q9',1,false,'pk-q9-r','pk-q9-n')"><span class="opt-letter">B</span>FALSE — the ABN is only used for Medicaid patients</button>
+      <button class="opt-btn" onclick="answerQ('pk-q9',2,false,'pk-q9-r','pk-q9-n')"><span class="opt-letter">C</span>FALSE — the ABN is signed after a claim is denied</button>
+      <button class="opt-btn" onclick="answerQ('pk-q9',3,false,'pk-q9-r','pk-q9-n')"><span class="opt-letter">D</span>FALSE — ABNs are only for hospitalizations</button>
+    </div>
+    <div class="rationale" id="pk-q9-r">
+      <h4>✅ TRUE — ABN Is Pre-Service Notice</h4>
+      <p>The <strong>ABN (Advance Beneficiary Notice)</strong> must be given to Medicare patients <em>before</em> a service if the provider believes Medicare may deny coverage. It protects the provider's right to collect from the patient if Medicare denies the claim. This is a MAJOR CBCS topic — covered in detail in Section 6.</p>
+    </div>
+    <button class="next-btn" id="pk-q9-n" onclick="scrollToNext('pk-q10')">Next Question →</button>
+  </div>
+
+  <!-- PK Q10 -->
+  <div class="q-card warmup" id="pk-q10">
+    <div class="q-meta"><span class="q-tag warmup">Prior Knowledge</span><span class="q-num">Q10 of 12</span></div>
+    <div class="q-text">Which Medicare Part covers PRESCRIPTION DRUGS?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('pk-q10',0,false,'pk-q10-r','pk-q10-n')"><span class="opt-letter">A</span>Part A</button>
+      <button class="opt-btn" onclick="answerQ('pk-q10',1,false,'pk-q10-r','pk-q10-n')"><span class="opt-letter">B</span>Part B</button>
+      <button class="opt-btn" onclick="answerQ('pk-q10',2,false,'pk-q10-r','pk-q10-n')"><span class="opt-letter">C</span>Part C</button>
+      <button class="opt-btn" onclick="answerQ('pk-q10',3,true,'pk-q10-r','pk-q10-n')"><span class="opt-letter">D</span>Part D</button>
+    </div>
+    <div class="rationale" id="pk-q10-r">
+      <h4>✅ Part D = Drugs</h4>
+      <p>Medicare <strong>Part D</strong> covers <strong>prescription drugs</strong>. The easy memory trick: <em>"D for Drugs."</em> Part A = Hospital, Part B = Medical/Outpatient, Part C = Medicare Advantage (private plan combining A+B). Part D can be standalone or bundled with Part C.</p>
+    </div>
+    <button class="next-btn" id="pk-q10-n" onclick="scrollToNext('pk-q11')">Next Question →</button>
+  </div>
+
+  <!-- PK Q11 -->
+  <div class="q-card warmup" id="pk-q11">
+    <div class="q-meta"><span class="q-tag warmup">Prior Knowledge</span><span class="q-num">Q11 of 12</span></div>
+    <div class="q-text">SCENARIO: A 62-year-old patient has been on Social Security Disability Insurance (SSDI) for 20 months. Does she qualify for Medicare?</div>
+    <div class="q-scenario">Patient is 62, receiving SSDI for 20 months. She asks your front desk if she has Medicare.</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('pk-q11',0,false,'pk-q11-r','pk-q11-n')"><span class="opt-letter">A</span>Yes — anyone on SSDI immediately gets Medicare</button>
+      <button class="opt-btn" onclick="answerQ('pk-q11',1,false,'pk-q11-r','pk-q11-n')"><span class="opt-letter">B</span>No — she must be 65 first</button>
+      <button class="opt-btn" onclick="answerQ('pk-q11',2,false,'pk-q11-r','pk-q11-n')"><span class="opt-letter">C</span>Yes — disability automatically provides Medicare after 12 months</button>
+      <button class="opt-btn" onclick="answerQ('pk-q11',3,true,'pk-q11-r','pk-q11-n')"><span class="opt-letter">D</span>Not yet — she qualifies after 24 months on SSDI (4 more months to go)</button>
+    </div>
+    <div class="rationale" id="pk-q11-r">
+      <h4>✅ SSDI → Medicare After 24 Months</h4>
+      <p>People under 65 on <strong>SSDI qualify for Medicare after 24 months</strong> of receiving disability benefits. At 20 months, this patient does NOT yet have Medicare. She has 4 more months to wait. Exceptions: ESRD and ALS qualify immediately. This is a very common CBCS scenario question!</p>
+    </div>
+    <button class="next-btn" id="pk-q11-n" onclick="scrollToNext('pk-q12')">Next Question →</button>
+  </div>
+
+  <!-- PK Q12 -->
+  <div class="q-card warmup" id="pk-q12">
+    <div class="q-meta"><span class="q-tag warmup">Prior Knowledge</span><span class="q-num">Q12 of 12</span></div>
+    <div class="q-text">HIGHER ORDER: Why is it operationally important for a billing specialist to correctly identify a patient's insurance TYPE before submitting a claim?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('pk-q12',0,false,'pk-q12-r','pk-q12-n')"><span class="opt-letter">A</span>Because patients prefer certain insurance companies</button>
+      <button class="opt-btn" onclick="answerQ('pk-q12',1,false,'pk-q12-r','pk-q12-n')"><span class="opt-letter">B</span>It only matters for hospital billing, not outpatient</button>
+      <button class="opt-btn" onclick="answerQ('pk-q12',2,true,'pk-q12-r','pk-q12-n')"><span class="opt-letter">C</span>Different insurance types have different claim forms, rules, timely filing deadlines, and billing requirements — errors cause denials</button>
+      <button class="opt-btn" onclick="answerQ('pk-q12',3,false,'pk-q12-r','pk-q12-n')"><span class="opt-letter">D</span>Insurance type determines which doctor the patient can see, not how billing works</button>
+    </div>
+    <div class="rationale" id="pk-q12-r">
+      <h4>✅ Insurance Type Drives the ENTIRE Billing Workflow</h4>
+      <p>Identifying insurance type is a front-end billing function with downstream consequences: <strong>Medicare uses the CMS-1500 form with specific NPI requirements</strong>, Medicaid has state-specific rules, commercial payers have their own networks and authorization requirements. The wrong claim form or wrong payer order = immediate denial. This is the foundational concept behind the CBCS exam.</p>
+    </div>
+    <button class="next-btn" id="pk-q12-n" onclick="showSectionComplete(0)">🎉 Section Complete!</button>
+  </div>
+
+  <div id="section-complete-0" style="display:none">
+    <div style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);border-radius:20px;padding:28px;text-align:center;margin-top:20px">
+      <div style="font-size:3rem;margin-bottom:12px">🎓</div>
+      <h3 style="font-family:'Sora',sans-serif;font-size:1.3rem;color:#065f46;margin-bottom:8px">Prior Knowledge Complete!</h3>
+      <p style="color:#374151;margin-bottom:16px">Great job! You've activated your prior knowledge. Now let's build on it with deep, structured learning.</p>
+      <button onclick="showTab(1)" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border:none;border-radius:10px;padding:14px 28px;font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;cursor:pointer">Go to Insurance Foundations →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TAB 2: INSURANCE FOUNDATIONS -->
+<!-- ============================================================ -->
+<section class="tab-section" id="tab-1">
+  <div class="section-hero" style="background:linear-gradient(135deg,#0ea5e9,#0891b2)">
+    <h2>🏛️ Insurance Foundations</h2>
+    <p>Brief concept snapshots → immediate questions. Every concept, every time.</p>
+    <div class="hero-icon">📋</div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Section Progress</span><span id="prog-1">0 / 20 questions</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill-1" style="width:0%"></div></div>
+  </div>
+
+  <!-- CONCEPT: What Is Insurance -->
+  <div class="concept-card teal">
+    <h3>💡 What Is Health Insurance?</h3>
+    <p>Health insurance is a <strong>contract (policy)</strong> between an individual and an insurer (payer) where the individual pays regular <strong>premiums</strong> in exchange for the insurer covering a portion of healthcare costs.</p>
+    <div class="chips" style="margin-top:10px">
+      <span class="chip blue">Risk Pooling</span><span class="chip green">Premium = Cost of Policy</span><span class="chip amber">Payer = Insurance Company</span><span class="chip purple">Policyholder = Insured Person</span>
+    </div>
+  </div>
+
+  <!-- IF Q1 -->
+  <div class="q-card" id="if-q1">
+    <div class="q-meta"><span class="q-tag recognition">Recognition</span><span class="q-num">Q1 of 20</span></div>
+    <div class="q-text">In an insurance contract, the PAYER is best defined as:</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q1',0,false,'if-q1-r','if-q1-n',1)"><span class="opt-letter">A</span>The patient who receives care</button>
+      <button class="opt-btn" onclick="answerQ('if-q1',1,false,'if-q1-r','if-q1-n',1)"><span class="opt-letter">B</span>The physician who provides services</button>
+      <button class="opt-btn" onclick="answerQ('if-q1',2,true,'if-q1-r','if-q1-n',1)"><span class="opt-letter">C</span>The insurance company that reimburses for covered services</button>
+      <button class="opt-btn" onclick="answerQ('if-q1',3,false,'if-q1-r','if-q1-n',1)"><span class="opt-letter">D</span>The employer who sponsors the health plan</button>
+    </div>
+    <div class="rationale" id="if-q1-r">
+      <h4>✅ Payer = Insurer/Insurance Company</h4>
+      <p>In billing terminology, <strong>payer</strong> = the insurance company responsible for reimbursement. The patient is the <strong>beneficiary/member</strong>, the doctor is the <strong>provider</strong>, and the employer is the <strong>plan sponsor</strong>. Knowing these roles prevents workflow confusion.</p>
+    </div>
+    <button class="next-btn" id="if-q1-n" onclick="scrollToNext('if-q2')">Next Question →</button>
+  </div>
+
+  <!-- IF Q2 -->
+  <div class="q-card understanding" id="if-q2">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q2 of 20</span></div>
+    <div class="q-text">The primary mechanism that makes health insurance financially sustainable is:</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q2',0,true,'if-q2-r','if-q2-n',1)"><span class="opt-letter">A</span>Risk pooling — collecting premiums from many to pay for the few who need care</button>
+      <button class="opt-btn" onclick="answerQ('if-q2',1,false,'if-q2-r','if-q2-n',1)"><span class="opt-letter">B</span>Government subsidies covering all insurance losses</button>
+      <button class="opt-btn" onclick="answerQ('if-q2',2,false,'if-q2-r','if-q2-n',1)"><span class="opt-letter">C</span>Charging patients full price and giving refunds later</button>
+      <button class="opt-btn" onclick="answerQ('if-q2',3,false,'if-q2-r','if-q2-n',1)"><span class="opt-letter">D</span>Requiring all patients to pay deductibles annually</button>
+    </div>
+    <div class="rationale" id="if-q2-r">
+      <h4>✅ Risk Pooling Is the Engine</h4>
+      <p><strong>Risk pooling</strong> is the foundational principle: healthy people pay premiums but rarely use services, which funds the costs of sick people who do. Without pooling, insurance would be unaffordable. This is why large employer groups get lower rates — bigger pool = better spread of risk.</p>
+    </div>
+    <button class="next-btn" id="if-q2-n" onclick="scrollToNext('if-q3')">Next Question →</button>
+  </div>
+
+  <!-- CONCEPT: Types of Insurance -->
+  <div class="concept-card amber">
+    <h3>🗂️ Types of Health Insurance</h3>
+    <table class="mini-table">
+      <tr><th>Type</th><th>Who Administers</th><th>Examples</th></tr>
+      <tr><td><strong>Government</strong></td><td>Federal/State</td><td>Medicare, Medicaid, TRICARE, VA, CHIP</td></tr>
+      <tr><td><strong>Commercial/Private</strong></td><td>Private Companies</td><td>Aetna, Cigna, BCBS, UnitedHealth</td></tr>
+      <tr><td><strong>Employer-Sponsored</strong></td><td>Employer + Insurer</td><td>Group health plans through jobs</td></tr>
+      <tr><td><strong>Managed Care</strong></td><td>HMO/PPO/EPO</td><td>Coordinated care models</td></tr>
+      <tr><td><strong>Supplemental</strong></td><td>Private (secondary)</td><td>Medigap, dental, vision add-ons</td></tr>
+    </table>
+  </div>
+
+  <!-- IF Q3 -->
+  <div class="q-card" id="if-q3">
+    <div class="q-meta"><span class="q-tag recognition">Recognition</span><span class="q-num">Q3 of 20</span></div>
+    <div class="q-text">TRICARE is best classified as which type of insurance?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q3',0,true,'if-q3-r','if-q3-n',1)"><span class="opt-letter">A</span>Government insurance (federal program for military)</button>
+      <button class="opt-btn" onclick="answerQ('if-q3',1,false,'if-q3-r','if-q3-n',1)"><span class="opt-letter">B</span>Commercial/private insurance</button>
+      <button class="opt-btn" onclick="answerQ('if-q3',2,false,'if-q3-r','if-q3-n',1)"><span class="opt-letter">C</span>Employer-sponsored group plan</button>
+      <button class="opt-btn" onclick="answerQ('if-q3',3,false,'if-q3-r','if-q3-n',1)"><span class="opt-letter">D</span>Supplemental insurance</button>
+    </div>
+    <div class="rationale" id="if-q3-r">
+      <h4>✅ TRICARE = Federal Military Program</h4>
+      <p>TRICARE is administered by the <strong>U.S. Department of Defense</strong> and covers active-duty military, National Guard/Reserve members, retirees, and their families. It is a government program — not private or employer-sponsored. Key CBCS point: government programs have their own claim rules.</p>
+    </div>
+    <button class="next-btn" id="if-q3-n" onclick="scrollToNext('if-q4')">Next Question →</button>
+  </div>
+
+  <!-- IF Q4 -->
+  <div class="q-card understanding" id="if-q4">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q4 of 20</span></div>
+    <div class="q-text">A patient receives health insurance through her job at a large company. This is BEST described as:</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q4',0,false,'if-q4-r','if-q4-n',1)"><span class="opt-letter">A</span>Government insurance</button>
+      <button class="opt-btn" onclick="answerQ('if-q4',1,false,'if-q4-r','if-q4-n',1)"><span class="opt-letter">B</span>Supplemental insurance</button>
+      <button class="opt-btn" onclick="answerQ('if-q4',2,true,'if-q4-r','if-q4-n',1)"><span class="opt-letter">C</span>Employer-sponsored group health plan</button>
+      <button class="opt-btn" onclick="answerQ('if-q4',3,false,'if-q4-r','if-q4-n',1)"><span class="opt-letter">D</span>Managed care plan</button>
+    </div>
+    <div class="rationale" id="if-q4-r">
+      <h4>✅ Job-Based = Employer-Sponsored</h4>
+      <p>When an employer offers insurance as a benefit, it's an <strong>employer-sponsored group health plan</strong>. The employer typically pays part of the premium and the employee pays the rest through payroll deduction. These plans are governed by ERISA (federal) and are different from individual market plans.</p>
+    </div>
+    <button class="next-btn" id="if-q4-n" onclick="scrollToNext('if-q5')">Next Question →</button>
+  </div>
+
+  <!-- IF Q5 -->
+  <div class="q-card application" id="if-q5">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q5 of 20</span></div>
+    <div class="q-scenario">A 70-year-old retired teacher has Medicare AND a supplemental plan (Medigap). Her Medigap plan pays after Medicare. Which accurately describes this situation?</div>
+    <div class="q-text">Which of the following BEST describes the role of the Medigap plan?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q5',0,false,'if-q5-r','if-q5-n',1)"><span class="opt-letter">A</span>It is a government plan that replaces Medicare</button>
+      <button class="opt-btn" onclick="answerQ('if-q5',1,true,'if-q5-r','if-q5-n',1)"><span class="opt-letter">B</span>It is supplemental private insurance that covers Medicare cost-sharing gaps</button>
+      <button class="opt-btn" onclick="answerQ('if-q5',2,false,'if-q5-r','if-q5-n',1)"><span class="opt-letter">C</span>It is her primary insurance and Medicare is secondary</button>
+      <button class="opt-btn" onclick="answerQ('if-q5',3,false,'if-q5-r','if-q5-n',1)"><span class="opt-letter">D</span>It is Medicaid under a different name</button>
+    </div>
+    <div class="rationale" id="if-q5-r">
+      <h4>✅ Medigap = Supplemental to Medicare</h4>
+      <p><strong>Medigap</strong> (Medicare Supplement) is a <strong>private supplemental plan</strong> that fills in Medicare's cost-sharing gaps — covering deductibles, copays, and coinsurance that original Medicare doesn't fully pay. Medicare is ALWAYS primary; Medigap is secondary. It does NOT replace Medicare.</p>
+    </div>
+    <button class="next-btn" id="if-q5-n" onclick="scrollToNext('if-q6')">Next Question →</button>
+  </div>
+
+  <!-- CONCEPT: Managed Care Models -->
+  <div class="concept-card pink">
+    <h3>🔄 Managed Care Models — HMO vs. PPO vs. EPO</h3>
+    <table class="mini-table">
+      <tr><th>Model</th><th>Referral Required?</th><th>Network Restriction</th><th>Out-of-Network?</th></tr>
+      <tr><td><strong>HMO</strong> (Health Maintenance Org.)</td><td>YES — PCP required</td><td>Very Strict</td><td>Not covered (except emergency)</td></tr>
+      <tr><td><strong>PPO</strong> (Preferred Provider Org.)</td><td>NO</td><td>Flexible</td><td>Covered at higher cost</td></tr>
+      <tr><td><strong>EPO</strong> (Exclusive Provider Org.)</td><td>NO</td><td>Strict</td><td>Not covered</td></tr>
+      <tr><td><strong>POS</strong> (Point of Service)</td><td>YES</td><td>Moderate</td><td>Covered if referred</td></tr>
+    </table>
+  </div>
+
+  <!-- IF Q6 -->
+  <div class="q-card" id="if-q6">
+    <div class="q-meta"><span class="q-tag recognition">Recognition</span><span class="q-num">Q6 of 20</span></div>
+    <div class="q-text">Which managed care plan requires a referral from a Primary Care Physician (PCP) to see a specialist?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q6',0,true,'if-q6-r','if-q6-n',1)"><span class="opt-letter">A</span>HMO</button>
+      <button class="opt-btn" onclick="answerQ('if-q6',1,false,'if-q6-r','if-q6-n',1)"><span class="opt-letter">B</span>PPO</button>
+      <button class="opt-btn" onclick="answerQ('if-q6',2,false,'if-q6-r','if-q6-n',1)"><span class="opt-letter">C</span>EPO</button>
+      <button class="opt-btn" onclick="answerQ('if-q6',3,false,'if-q6-r','if-q6-n',1)"><span class="opt-letter">D</span>Indemnity plan</button>
+    </div>
+    <div class="rationale" id="if-q6-r">
+      <h4>✅ HMO = Gatekeeper PCP Model</h4>
+      <p>HMOs require patients to choose a <strong>Primary Care Physician (PCP)</strong> who acts as a "gatekeeper" — you MUST get a referral to see a specialist. This controls costs but restricts patient choice. PPOs and EPOs do NOT require referrals. Billing without a valid referral in an HMO = instant denial.</p>
+    </div>
+    <button class="next-btn" id="if-q6-n" onclick="scrollToNext('if-q7')">Next Question →</button>
+  </div>
+
+  <!-- IF Q7 -->
+  <div class="q-card application" id="if-q7">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q7 of 20</span></div>
+    <div class="q-scenario">A patient with an HMO plan sees a cardiologist without a referral from her PCP. The billing specialist submits a claim to the HMO for the cardiologist visit.</div>
+    <div class="q-text">What is the MOST likely outcome?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q7',0,false,'if-q7-r','if-q7-n',1)"><span class="opt-letter">A</span>The claim will be paid in full</button>
+      <button class="opt-btn" onclick="answerQ('if-q7',1,true,'if-q7-r','if-q7-n',1)"><span class="opt-letter">B</span>The claim will be denied — no referral means no coverage under HMO rules</button>
+      <button class="opt-btn" onclick="answerQ('if-q7',2,false,'if-q7-r','if-q7-n',1)"><span class="opt-letter">C</span>The claim will be paid at a reduced out-of-network rate</button>
+      <button class="opt-btn" onclick="answerQ('if-q7',3,false,'if-q7-r','if-q7-n',1)"><span class="opt-letter">D</span>The specialist must apply for retroactive authorization</button>
+    </div>
+    <div class="rationale" id="if-q7-r">
+      <h4>✅ No Referral = Denial Under HMO</h4>
+      <p>HMO rules are strict: <strong>no valid referral = claim denied</strong>. The patient would be financially responsible for the full cost. Billing specialists must verify referral status BEFORE the visit. PPOs allow out-of-network at higher cost, but EPOs and HMOs do not cover unauthorized specialist visits.</p>
+    </div>
+    <button class="next-btn" id="if-q7-n" onclick="scrollToNext('if-q8')">Next Question →</button>
+  </div>
+
+  <!-- IF Q8 -->
+  <div class="q-card understanding" id="if-q8">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q8 of 20</span></div>
+    <div class="q-text">A patient with a PPO can see an out-of-network provider. Compared to in-network, this means:</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q8',0,false,'if-q8-r','if-q8-n',1)"><span class="opt-letter">A</span>The patient pays nothing extra — PPO covers all providers equally</button>
+      <button class="opt-btn" onclick="answerQ('if-q8',1,true,'if-q8-r','if-q8-n',1)"><span class="opt-letter">B</span>The patient pays higher cost-sharing (higher deductibles/coinsurance for out-of-network)</button>
+      <button class="opt-btn" onclick="answerQ('if-q8',2,false,'if-q8-r','if-q8-n',1)"><span class="opt-letter">C</span>The claim is denied completely</button>
+      <button class="opt-btn" onclick="answerQ('if-q8',3,false,'if-q8-r','if-q8-n',1)"><span class="opt-letter">D</span>The PPO automatically converts to an HMO</button>
+    </div>
+    <div class="rationale" id="if-q8-r">
+      <h4>✅ PPO Out-of-Network = Higher Patient Cost</h4>
+      <p>PPOs offer flexibility: you CAN see out-of-network providers, but you pay <strong>significantly more in cost-sharing</strong> (higher deductible, higher coinsurance %). Insurance still pays something — unlike HMO/EPO, which pay NOTHING for unauthorized out-of-network care.</p>
+    </div>
+    <button class="next-btn" id="if-q8-n" onclick="scrollToNext('if-q9')">Next Question →</button>
+  </div>
+
+  <!-- CONCEPT: Government vs. Private -->
+  <div class="concept-card">
+    <h3>⚖️ Government vs. Private Insurance — Key Billing Differences</h3>
+    <div class="chips">
+      <span class="chip blue">Government: Medicare, Medicaid, TRICARE, VA, CHIP</span>
+      <span class="chip purple">Private: BCBS, Aetna, Cigna, United, Humana</span>
+    </div>
+    <table class="mini-table" style="margin-top:10px">
+      <tr><th>Factor</th><th>Government</th><th>Private/Commercial</th></tr>
+      <tr><td>Claim Form</td><td>CMS-1500 or UB-04 (strict)</td><td>CMS-1500 or UB-04</td></tr>
+      <tr><td>Fee Schedule</td><td>Set by government</td><td>Negotiated rates</td></tr>
+      <tr><td>Rules</td><td>Federal/State law</td><td>Contract terms</td></tr>
+      <tr><td>Appeals</td><td>Formal government process</td><td>Internal + external review</td></tr>
+      <tr><td>Timely Filing</td><td>Strict (Medicare = 1 year)</td><td>Varies by contract</td></tr>
+    </table>
+  </div>
+
+  <!-- IF Q9 -->
+  <div class="q-card analysis" id="if-q9">
+    <div class="q-meta"><span class="q-tag analysis">Analysis</span><span class="q-num">Q9 of 20</span></div>
+    <div class="q-text">HIGHER ORDER: Why does misidentifying a government plan as a commercial plan at the front desk create a DOWNSTREAM billing risk?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q9',0,false,'if-q9-r','if-q9-n',1)"><span class="opt-letter">A</span>Government plans cost more so the practice loses money on copays</button>
+      <button class="opt-btn" onclick="answerQ('if-q9',1,false,'if-q9-r','if-q9-n',1)"><span class="opt-letter">B</span>The patient will not know the difference</button>
+      <button class="opt-btn" onclick="answerQ('if-q9',2,true,'if-q9-r','if-q9-n',1)"><span class="opt-letter">C</span>The claim may be submitted to the wrong payer, using wrong rules, resulting in denial or delayed payment and timely filing loss</button>
+      <button class="opt-btn" onclick="answerQ('if-q9',3,false,'if-q9-r','if-q9-n',1)"><span class="opt-letter">D</span>The physician will be held personally liable for the error</button>
+    </div>
+    <div class="rationale" id="if-q9-r">
+      <h4>✅ Front-End Errors = Downstream Denials</h4>
+      <p>Insurance identification is a <strong>front-end process</strong> with back-end consequences. If Medicare is mistakenly billed as a commercial plan: wrong payer, wrong fee schedule expectations, wrong forms, wrong rules. If timely filing expires before the error is caught, the claim can never be corrected. This is why insurance verification is non-negotiable.</p>
+    </div>
+    <button class="next-btn" id="if-q9-n" onclick="scrollToNext('if-q10')">Next Question →</button>
+  </div>
+
+  <!-- IF Q10 -->
+  <div class="q-card application" id="if-q10">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q10 of 20</span></div>
+    <div class="q-scenario">Mrs. Johnson, 68, presents with a BlueCross BlueShield card. She also casually mentions she "has Medicare." Which insurance should be billed FIRST?</div>
+    <div class="q-text">Based on coordination of benefits rules, which plan is PRIMARY?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q10',0,false,'if-q10-r','if-q10-n',1)"><span class="opt-letter">A</span>BlueCross BlueShield — because it was presented first</button>
+      <button class="opt-btn" onclick="answerQ('if-q10',1,false,'if-q10-r','if-q10-n',1)"><span class="opt-letter">B</span>The patient chooses which is primary</button>
+      <button class="opt-btn" onclick="answerQ('if-q10',2,true,'if-q10-r','if-q10-n',1)"><span class="opt-letter">C</span>It depends — if BCBS is a retiree supplement, Medicare is primary; if she has active employer coverage, COB rules apply</button>
+      <button class="opt-btn" onclick="answerQ('if-q10',3,false,'if-q10-r','if-q10-n',1)"><span class="opt-letter">D</span>Always bill Medicare first regardless of other coverage</button>
+    </div>
+    <div class="rationale" id="if-q10-r">
+      <h4>✅ COB Rules Determine Primary — Context Matters!</h4>
+      <p>For patients 65+: if BCBS is a <strong>Medicare Supplement (Medigap)</strong>, Medicare is primary. If the patient has <strong>active employer group coverage</strong> through a company with 20+ employees, that employer plan is primary and Medicare is secondary (MSP rules). The billing specialist must ask the right questions to determine COB order.</p>
+    </div>
+    <button class="next-btn" id="if-q10-n" onclick="scrollToNext('if-q11')">Next Question →</button>
+  </div>
+
+  <!-- IF Q11–15: Rapid fire recognition -->
+  <div class="divider"><div class="divider-line"></div><div class="divider-label">⚡ RAPID FIRE — Insurance Classification</div><div class="divider-line"></div></div>
+
+  <div class="q-card" id="if-q11">
+    <div class="q-meta"><span class="q-tag recognition">Recognition</span><span class="q-num">Q11 of 20</span></div>
+    <div class="q-text">CHIP (Children's Health Insurance Program) is BEST classified as:</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q11',0,false,'if-q11-r','if-q11-n',1)"><span class="opt-letter">A</span>A commercial product sold by private insurers</button>
+      <button class="opt-btn" onclick="answerQ('if-q11',1,true,'if-q11-r','if-q11-n',1)"><span class="opt-letter">B</span>A joint federal-state government program for low-income children</button>
+      <button class="opt-btn" onclick="answerQ('if-q11',2,false,'if-q11-r','if-q11-n',1)"><span class="opt-letter">C</span>A supplemental plan that wraps around Medicare</button>
+      <button class="opt-btn" onclick="answerQ('if-q11',3,false,'if-q11-r','if-q11-n',1)"><span class="opt-letter">D</span>An HMO managed care model</button>
+    </div>
+    <div class="rationale" id="if-q11-r">
+      <h4>✅ CHIP = Joint Federal-State Program</h4>
+      <p>CHIP provides <strong>low-cost health coverage to children</strong> in families who earn too much for Medicaid but cannot afford private insurance. It is federally funded and state-administered — similar to Medicaid's structure. In some states, CHIP also covers pregnant women.</p>
+    </div>
+    <button class="next-btn" id="if-q11-n" onclick="scrollToNext('if-q12')">Next Question →</button>
+  </div>
+
+  <div class="q-card understanding" id="if-q12">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q12 of 20</span></div>
+    <div class="q-text">Which of the following BEST distinguishes commercial insurance from government insurance?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q12',0,false,'if-q12-r','if-q12-n',1)"><span class="opt-letter">A</span>Commercial plans never have deductibles</button>
+      <button class="opt-btn" onclick="answerQ('if-q12',1,false,'if-q12-r','if-q12-n',1)"><span class="opt-letter">B</span>Government plans are always free for patients</button>
+      <button class="opt-btn" onclick="answerQ('if-q12',2,true,'if-q12-r','if-q12-n',1)"><span class="opt-letter">C</span>Commercial plans are offered by for-profit or nonprofit private companies; government plans are funded/regulated by federal or state governments</button>
+      <button class="opt-btn" onclick="answerQ('if-q12',3,false,'if-q12-r','if-q12-n',1)"><span class="opt-letter">D</span>Commercial plans cover more services than government plans</button>
+    </div>
+    <div class="rationale" id="if-q12-r">
+      <h4>✅ Source of Funding & Administration Is the Distinction</h4>
+      <p>The fundamental difference is who funds and administers the plan. Government programs (Medicare, Medicaid) are publicly funded and operate under federal/state law with non-negotiable rules. Commercial plans operate under contract terms that vary by insurer and employer group.</p>
+    </div>
+    <button class="next-btn" id="if-q12-n" onclick="scrollToNext('if-q13')">Next Question →</button>
+  </div>
+
+  <div class="q-card analysis" id="if-q13">
+    <div class="q-meta"><span class="q-tag analysis">Analysis</span><span class="q-num">Q13 of 20</span></div>
+    <div class="q-text">An EPO patient seeks emergency care at an out-of-network ER. Will the EPO cover this visit?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q13',0,false,'if-q13-r','if-q13-n',1)"><span class="opt-letter">A</span>No — EPO never covers out-of-network care under any circumstances</button>
+      <button class="opt-btn" onclick="answerQ('if-q13',1,true,'if-q13-r','if-q13-n',1)"><span class="opt-letter">B</span>Yes — federal law (EMTALA) and most state laws require coverage of true emergencies even out-of-network</button>
+      <button class="opt-btn" onclick="answerQ('if-q13',2,false,'if-q13-r','if-q13-n',1)"><span class="opt-letter">C</span>Only if the patient calls the plan within 24 hours</button>
+      <button class="opt-btn" onclick="answerQ('if-q13',3,false,'if-q13-r','if-q13-n',1)"><span class="opt-letter">D</span>Only if the ER is in the same state as the patient's plan</button>
+    </div>
+    <div class="rationale" id="if-q13-r">
+      <h4>✅ Emergency Exception Applies to All Plans</h4>
+      <p>Even strict EPO and HMO plans must cover <strong>true emergencies</strong> at out-of-network facilities under federal EMTALA protections and most state insurance laws. The ACA also requires coverage of emergency services without prior authorization, regardless of network. Follow-up non-emergency care would revert to EPO network rules.</p>
+    </div>
+    <button class="next-btn" id="if-q13-n" onclick="scrollToNext('if-q14')">Next Question →</button>
+  </div>
+
+  <div class="q-card application" id="if-q14">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q14 of 20</span></div>
+    <div class="q-scenario">A new patient's intake form shows she has "United Healthcare through her husband's employer." She is 28 years old and does not have Medicare or Medicaid.</div>
+    <div class="q-text">This is BEST described as what type of insurance?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q14',0,false,'if-q14-r','if-q14-n',1)"><span class="opt-letter">A</span>Government insurance</button>
+      <button class="opt-btn" onclick="answerQ('if-q14',1,true,'if-q14-r','if-q14-n',1)"><span class="opt-letter">B</span>Employer-sponsored commercial group plan (dependent coverage)</button>
+      <button class="opt-btn" onclick="answerQ('if-q14',2,false,'if-q14-r','if-q14-n',1)"><span class="opt-letter">C</span>Supplemental Medicaid plan</button>
+      <button class="opt-btn" onclick="answerQ('if-q14',3,false,'if-q14-r','if-q14-n',1)"><span class="opt-letter">D</span>Managed care Medicare Advantage plan</button>
+    </div>
+    <div class="rationale" id="if-q14-r">
+      <h4>✅ Dependent on Husband's Employer Plan</h4>
+      <p>She is a <strong>dependent</strong> on her husband's employer-sponsored group plan. United Healthcare is the commercial insurer; the husband's employer is the plan sponsor. For billing purposes, the insured (husband) is the subscriber — her claims go through his plan as a dependent member.</p>
+    </div>
+    <button class="next-btn" id="if-q14-n" onclick="scrollToNext('if-q15')">Next Question →</button>
+  </div>
+
+  <div class="q-card analysis" id="if-q15">
+    <div class="q-meta"><span class="q-tag analysis">Analysis</span><span class="q-num">Q15 of 20</span></div>
+    <div class="q-text">HIGHER ORDER: A billing specialist submits a Medicare claim without verifying the patient's eligibility. The claim is denied because the patient's Medicare was terminated 3 months ago. What was the MOST preventable step?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q15',0,false,'if-q15-r','if-q15-n',1)"><span class="opt-letter">A</span>Failing to get prior authorization</button>
+      <button class="opt-btn" onclick="answerQ('if-q15',1,false,'if-q15-r','if-q15-n',1)"><span class="opt-letter">B</span>Using the wrong diagnosis code</button>
+      <button class="opt-btn" onclick="answerQ('if-q15',2,true,'if-q15-r','if-q15-n',1)"><span class="opt-letter">C</span>Failing to perform real-time insurance eligibility verification at every visit</button>
+      <button class="opt-btn" onclick="answerQ('if-q15',3,false,'if-q15-r','if-q15-n',1)"><span class="opt-letter">D</span>Not collecting a copay upfront</button>
+    </div>
+    <div class="rationale" id="if-q15-r">
+      <h4>✅ Eligibility Verification Is Non-Negotiable Before EVERY Visit</h4>
+      <p>Insurance status can change — patients lose jobs, miss premiums, age off plans, etc. <strong>Eligibility verification must happen at every visit</strong>, not just at new patient intake. Medicare, Medicaid, and commercial payers all have electronic eligibility (270/271 EDI) systems. One verification call = claim saved.</p>
+    </div>
+    <button class="next-btn" id="if-q15-n" onclick="scrollToNext('if-q16')">Next Question →</button>
+  </div>
+
+  <!-- IF Q16-20: Final set -->
+  <div class="divider"><div class="divider-line"></div><div class="divider-label">🔥 Advanced Application Round</div><div class="divider-line"></div></div>
+
+  <div class="q-card understanding" id="if-q16">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q16 of 20</span></div>
+    <div class="q-text">In managed care, the term "in-network" means the provider has:</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q16',0,false,'if-q16-r','if-q16-n',1)"><span class="opt-letter">A</span>A higher education credential than out-of-network providers</button>
+      <button class="opt-btn" onclick="answerQ('if-q16',1,true,'if-q16-r','if-q16-n',1)"><span class="opt-letter">B</span>A negotiated contract with the insurance plan to provide services at agreed-upon rates</button>
+      <button class="opt-btn" onclick="answerQ('if-q16',2,false,'if-q16-r','if-q16-n',1)"><span class="opt-letter">C</span>Agreed to provide all services for free to plan members</button>
+      <button class="opt-btn" onclick="answerQ('if-q16',3,false,'if-q16-r','if-q16-n',1)"><span class="opt-letter">D</span>Only treated patients with that specific diagnosis code</button>
+    </div>
+    <div class="rationale" id="if-q16-r">
+      <h4>✅ In-Network = Contracted Provider at Negotiated Rates</h4>
+      <p>An <strong>in-network provider</strong> has signed a participation agreement (contract) with the insurance plan, agreeing to accept the plan's <strong>negotiated fee schedule</strong> as payment in full (after patient cost-sharing). This contractual write-off is the difference between the provider's billed charge and the contracted rate.</p>
+    </div>
+    <button class="next-btn" id="if-q16-n" onclick="scrollToNext('if-q17')">Next Question →</button>
+  </div>
+
+  <div class="q-card application" id="if-q17">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q17 of 20</span></div>
+    <div class="q-text">A provider bills $300 for a service. The contracted rate is $180. The patient's copay is $30. How much does the insurance pay?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q17',0,false,'if-q17-r','if-q17-n',1)"><span class="opt-letter">A</span>$270 (billed charge minus copay)</button>
+      <button class="opt-btn" onclick="answerQ('if-q17',1,true,'if-q17-r','if-q17-n',1)"><span class="opt-letter">B</span>$150 (contracted rate $180 minus patient copay $30)</button>
+      <button class="opt-btn" onclick="answerQ('if-q17',2,false,'if-q17-r','if-q17-n',1)"><span class="opt-letter">C</span>$300 (full billed amount)</button>
+      <button class="opt-btn" onclick="answerQ('if-q17',3,false,'if-q17-r','if-q17-n',1)"><span class="opt-letter">D</span>$180 (contracted rate only)</button>
+    </div>
+    <div class="rationale" id="if-q17-r">
+      <h4>✅ The Math: Contracted Rate Minus Patient Portion</h4>
+      <p>Calculation: <strong>Contracted rate ($180) - Patient copay ($30) = Insurance pays $150</strong>. The remaining $120 ($300 - $180) is the <strong>contractual write-off</strong> — the provider cannot bill the patient for this. Total provider receives: $150 (from insurance) + $30 (copay) = $180 contracted amount.</p>
+    </div>
+    <button class="next-btn" id="if-q17-n" onclick="scrollToNext('if-q18')">Next Question →</button>
+  </div>
+
+  <div class="q-card understanding" id="if-q18">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q18 of 20</span></div>
+    <div class="q-text">Which type of insurance plan generally offers the MOST flexibility in choosing providers?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q18',0,false,'if-q18-r','if-q18-n',1)"><span class="opt-letter">A</span>HMO</button>
+      <button class="opt-btn" onclick="answerQ('if-q18',1,false,'if-q18-r','if-q18-n',1)"><span class="opt-letter">B</span>EPO</button>
+      <button class="opt-btn" onclick="answerQ('if-q18',2,true,'if-q18-r','if-q18-n',1)"><span class="opt-letter">C</span>PPO</button>
+      <button class="opt-btn" onclick="answerQ('if-q18',3,false,'if-q18-r','if-q18-n',1)"><span class="opt-letter">D</span>POS</button>
+    </div>
+    <div class="rationale" id="if-q18-r"><h4>✅ PPO = Most Flexible</h4><p>PPO allows both in-network AND out-of-network care without referrals. It's the most flexible but typically has higher premiums. HMO is most restrictive (network only, PCP gatekeeper). EPO = no out-of-network. POS = some flexibility with referral.</p></div>
+    <button class="next-btn" id="if-q18-n" onclick="scrollToNext('if-q19')">Next Question →</button>
+  </div>
+
+  <div class="q-card analysis" id="if-q19">
+    <div class="q-meta"><span class="q-tag analysis">Analysis</span><span class="q-num">Q19 of 20</span></div>
+    <div class="q-text">Why might a low-income patient have BOTH Medicaid AND a commercial plan?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q19',0,true,'if-q19-r','if-q19-n',1)"><span class="opt-letter">A</span>They may have employer coverage AND qualify for Medicaid — Medicaid would be secondary</button>
+      <button class="opt-btn" onclick="answerQ('if-q19',1,false,'if-q19-r','if-q19-n',1)"><span class="opt-letter">B</span>Medicaid automatically gives everyone a commercial plan</button>
+      <button class="opt-btn" onclick="answerQ('if-q19',2,false,'if-q19-r','if-q19-n',1)"><span class="opt-letter">C</span>This situation is impossible — you can't have both</button>
+      <button class="opt-btn" onclick="answerQ('if-q19',3,false,'if-q19-r','if-q19-n',1)"><span class="opt-letter">D</span>The commercial plan is always primary even if Medicaid was first</button>
+    </div>
+    <div class="rationale" id="if-q19-r"><h4>✅ Dual Coverage Is Possible</h4><p>A patient can have employer group coverage AND qualify for Medicaid. In this case, the employer plan is <strong>primary</strong> and Medicaid is <strong>secondary</strong> — Medicaid is always the payer of last resort. This is a COB scenario worth knowing for the CBCS.</p></div>
+    <button class="next-btn" id="if-q19-n" onclick="scrollToNext('if-q20')">Next Question →</button>
+  </div>
+
+  <div class="q-card analysis" id="if-q20">
+    <div class="q-meta"><span class="q-tag analysis">Analysis</span><span class="q-num">Q20 of 20</span></div>
+    <div class="q-text">HIGHER ORDER: A billing specialist receives a claim denial because the provider is "out-of-network" for an EPO patient. The specialist believes the patient signed a form accepting financial responsibility. Can the provider bill the patient for the full charge?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('if-q20',0,false,'if-q20-r','if-q20-n',1)"><span class="opt-letter">A</span>Yes — if the patient signed anything, they owe the full billed amount</button>
+      <button class="opt-btn" onclick="answerQ('if-q20',1,true,'if-q20-r','if-q20-n',1)"><span class="opt-letter">B</span>Possibly, but only if proper notice was given BEFORE the service and the waiver meets legal requirements</button>
+      <button class="opt-btn" onclick="answerQ('if-q20',2,false,'if-q20-r','if-q20-n',1)"><span class="opt-letter">C</span>No — providers can never balance bill EPO patients</button>
+      <button class="opt-btn" onclick="answerQ('if-q20',3,false,'if-q20-r','if-q20-n',1)"><span class="opt-letter">D</span>Only if the denial came from a government plan</button>
+    </div>
+    <div class="rationale" id="if-q20-r">
+      <h4>✅ Notice + Valid Waiver = Provider Protection</h4>
+      <p>Balance billing rules are complex and state-specific. For commercial plans, providers may be able to collect from patients for out-of-network services IF proper <strong>advance notice</strong> was given and a <strong>valid financial responsibility waiver</strong> was signed before the service. Without proper notice, balance billing may be illegal. For government plans (Medicare, Medicaid), strict anti-balance-billing rules apply.</p>
+    </div>
+    <button class="next-btn" id="if-q20-n" onclick="showSectionComplete(1)">🎉 Section Complete!</button>
+  </div>
+
+  <div id="section-complete-1" style="display:none">
+    <div style="background:linear-gradient(135deg,#e0f2fe,#bae6fd);border-radius:20px;padding:28px;text-align:center;margin-top:20px">
+      <div style="font-size:3rem;margin-bottom:12px">🏆</div>
+      <h3 style="font-family:'Sora',sans-serif;color:#0c4a6e;margin-bottom:8px">Insurance Foundations Complete!</h3>
+      <p style="color:#374151;margin-bottom:16px">Excellent! You've mastered the foundations. Now dive into the deep end — Medicare Mastery!</p>
+      <button onclick="showTab(2)" style="background:linear-gradient(135deg,#0ea5e9,#0891b2);color:#fff;border:none;border-radius:10px;padding:14px 28px;font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;cursor:pointer">Medicare Mastery →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TAB 3: MEDICARE MASTERY -->
+<!-- ============================================================ -->
+<section class="tab-section" id="tab-2">
+  <div class="section-hero" style="background:linear-gradient(135deg,#1d4ed8,#1e40af)">
+    <h2>🔵 Medicare Mastery</h2>
+    <p>The most tested topic on the CBCS. Master every Part, every enrollment window, every eligibility rule.</p>
+    <div class="hero-icon">⚕️</div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Medicare Progress</span><span id="prog-2">0 / 28 questions</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill-2" style="width:0%"></div></div>
+  </div>
+
+  <!-- CONCEPT: What Is Medicare -->
+  <div class="concept-card">
+    <h3>🔵 What Is Medicare?</h3>
+    <p>Medicare is a <strong>federal health insurance program</strong> administered by the Centers for Medicare & Medicaid Services (CMS). It is NOT based on income — it is based on <strong>age, disability status, or specific medical conditions</strong>.</p>
+    <div class="chips">
+      <span class="chip blue">Federal — Not State</span>
+      <span class="chip green">NOT income-based</span>
+      <span class="chip amber">Administered by CMS</span>
+      <span class="chip purple">Est. 1965 (Social Security Act)</span>
+    </div>
+  </div>
+
+  <!-- MED Q1 -->
+  <div class="q-card" id="med-q1">
+    <div class="q-meta"><span class="q-tag recognition">Recognition</span><span class="q-num">Q1 of 28</span></div>
+    <div class="q-text">Medicare is administered by which federal agency?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q1',0,false,'med-q1-r','med-q1-n',2)"><span class="opt-letter">A</span>Department of Veterans Affairs (VA)</button>
+      <button class="opt-btn" onclick="answerQ('med-q1',1,true,'med-q1-r','med-q1-n',2)"><span class="opt-letter">B</span>Centers for Medicare & Medicaid Services (CMS)</button>
+      <button class="opt-btn" onclick="answerQ('med-q1',2,false,'med-q1-r','med-q1-n',2)"><span class="opt-letter">C</span>Social Security Administration (SSA)</button>
+      <button class="opt-btn" onclick="answerQ('med-q1',3,false,'med-q1-r','med-q1-n',2)"><span class="opt-letter">D</span>Department of Health and Human Services only</button>
+    </div>
+    <div class="rationale" id="med-q1-r"><h4>✅ CMS Administers Medicare</h4><p>CMS (Centers for Medicare & Medicaid Services) is the federal agency within HHS that administers both Medicare AND Medicaid. The Social Security Administration handles enrollment and premium collection for Medicare, but CMS sets coverage rules, processes claims, and manages the program.</p></div>
+    <button class="next-btn" id="med-q1-n" onclick="scrollToNext('med-q2')">Next Question →</button>
+  </div>
+
+  <!-- CONCEPT: Eligibility Pathways -->
+  <div class="concept-card teal">
+    <h3>🛤️ Medicare Eligibility Pathways — Know ALL of These!</h3>
+    <table class="mini-table">
+      <tr><th>Who Qualifies</th><th>Requirement</th><th>Notes</th></tr>
+      <tr><td><strong>Age-Based</strong></td><td>65 years old</td><td>Must have 40 work credits (10 years)</td></tr>
+      <tr><td><strong>Disability (SSDI)</strong></td><td>Under 65 + receiving SSDI</td><td>Must receive SSDI for <strong>24 months</strong> before Medicare begins</td></tr>
+      <tr><td><strong>ESRD</strong></td><td>End-Stage Renal Disease</td><td>Qualifies <strong>immediately</strong> — no waiting period</td></tr>
+      <tr><td><strong>ALS</strong></td><td>Amyotrophic Lateral Sclerosis</td><td>Qualifies <strong>immediately</strong> — no waiting period</td></tr>
+      <tr><td><strong>Railroad Retirement</strong></td><td>Railroad workers</td><td>Similar to Social Security pathway</td></tr>
+    </table>
+    <div class="warning-box" style="margin-top:10px">
+      <h4>⚠️ KEY DISTINCTION: ESRD and ALS qualify IMMEDIATELY. SSDI requires 24-month wait. This is heavily tested!</h4>
+      <p>Memorize: <strong>ESRD = Immediate, ALS = Immediate, SSDI = 24 months</strong></p>
+    </div>
+  </div>
+
+  <!-- MED Q2 -->
+  <div class="q-card" id="med-q2">
+    <div class="q-meta"><span class="q-tag recognition">Recognition</span><span class="q-num">Q2 of 28</span></div>
+    <div class="q-text">A 45-year-old is diagnosed with End-Stage Renal Disease (ESRD). When does Medicare coverage begin for this patient?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q2',0,false,'med-q2-r','med-q2-n',2)"><span class="opt-letter">A</span>After 24 months of dialysis treatment</button>
+      <button class="opt-btn" onclick="answerQ('med-q2',1,false,'med-q2-r','med-q2-n',2)"><span class="opt-letter">B</span>When she turns 65</button>
+      <button class="opt-btn" onclick="answerQ('med-q2',2,true,'med-q2-r','med-q2-n',2)"><span class="opt-letter">C</span>Immediately — ESRD qualifies for Medicare without a waiting period</button>
+      <button class="opt-btn" onclick="answerQ('med-q2',3,false,'med-q2-r','med-q2-n',2)"><span class="opt-letter">D</span>After 12 months of SSDI</button>
+    </div>
+    <div class="rationale" id="med-q2-r"><h4>✅ ESRD = Immediate Medicare Eligibility</h4><p>ESRD is one of two conditions (along with ALS) that qualify a person for Medicare <strong>regardless of age and without a waiting period</strong>. Note: for ESRD, Medicare typically begins on the 4th month of dialysis (with some exceptions for home dialysis or transplant). The key point: no age requirement, no 24-month wait.</p></div>
+    <button class="next-btn" id="med-q2-n" onclick="scrollToNext('med-q3')">Next Question →</button>
+  </div>
+
+  <!-- MED Q3 -->
+  <div class="q-card application" id="med-q3">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q3 of 28</span></div>
+    <div class="q-scenario">Mr. Reyes is 58 years old. He has been receiving SSDI benefits for 18 months due to a spinal cord injury. He asks your front desk if he can enroll in Medicare now.</div>
+    <div class="q-text">What is the CORRECT response?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q3',0,false,'med-q3-r','med-q3-n',2)"><span class="opt-letter">A</span>Yes — SSDI recipients are eligible immediately</button>
+      <button class="opt-btn" onclick="answerQ('med-q3',1,true,'med-q3-r','med-q3-n',2)"><span class="opt-letter">B</span>Not yet — he needs 6 more months (24 total months of SSDI before Medicare eligibility)</button>
+      <button class="opt-btn" onclick="answerQ('med-q3',2,false,'med-q3-r','med-q3-n',2)"><span class="opt-letter">C</span>He must wait until age 62 regardless of SSDI status</button>
+      <button class="opt-btn" onclick="answerQ('med-q3',3,false,'med-q3-r','med-q3-n',2)"><span class="opt-letter">D</span>He is eligible now because he has received SSDI for over 12 months</button>
+    </div>
+    <div class="rationale" id="med-q3-r"><h4>✅ 24-Month Wait for SSDI — 18 Months In = 6 More to Go</h4><p>The 24-month SSDI wait is non-negotiable (except for ESRD and ALS). At 18 months, he has 6 months remaining. Medicare eligibility begins in month 25 of receiving SSDI. Tip: the Social Security Administration automatically enrolls him when eligible — he doesn't need to apply separately once the 24 months are up.</p></div>
+    <button class="next-btn" id="med-q3-n" onclick="scrollToNext('med-q4')">Next Question →</button>
+  </div>
+
+  <!-- MED Q4 -->
+  <div class="q-card understanding" id="med-q4">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q4 of 28</span></div>
+    <div class="q-text">To qualify for Medicare based on age, a person must generally have earned how many work credits?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q4',0,false,'med-q4-r','med-q4-n',2)"><span class="opt-letter">A</span>20 credits (5 years)</button>
+      <button class="opt-btn" onclick="answerQ('med-q4',1,true,'med-q4-r','med-q4-n',2)"><span class="opt-letter">B</span>40 credits (10 years) — or qualify through a spouse's work history</button>
+      <button class="opt-btn" onclick="answerQ('med-q4',2,false,'med-q4-r','med-q4-n',2)"><span class="opt-letter">C</span>60 credits (15 years)</button>
+      <button class="opt-btn" onclick="answerQ('med-q4',3,false,'med-q4-r','med-q4-n',2)"><span class="opt-letter">D</span>Any amount of work history is sufficient</button>
+    </div>
+    <div class="rationale" id="med-q4-r"><h4>✅ 40 Work Credits = Premium-Free Part A</h4><p>40 work credits (approximately 10 years of work) = <strong>premium-free Part A</strong>. Those with fewer credits can still get Medicare Part A but must pay a premium. They can also qualify through a spouse's work record. This is important because Part B ALWAYS has a premium regardless of work history.</p></div>
+    <button class="next-btn" id="med-q4-n" onclick="scrollToNext('med-q5')">Next Question →</button>
+  </div>
+
+  <!-- CONCEPT: Medicare Parts A, B, C, D -->
+  <div class="concept-card pink">
+    <h3>📦 The Four Parts of Medicare</h3>
+    <table class="mini-table">
+      <tr><th>Part</th><th>Name</th><th>Covers</th><th>Premium?</th></tr>
+      <tr><td><strong style="color:#1d4ed8">Part A</strong></td><td>Hospital Insurance</td><td>Inpatient hospital, SNF, hospice, home health</td><td>Usually FREE (with 40 credits)</td></tr>
+      <tr><td><strong style="color:#0891b2">Part B</strong></td><td>Medical Insurance</td><td>Outpatient, physician visits, preventive, durable medical equipment</td><td>Monthly premium required</td></tr>
+      <tr><td><strong style="color:#7c3aed">Part C</strong></td><td>Medicare Advantage</td><td>A+B (and often D) through private plan</td><td>Plan premium varies</td></tr>
+      <tr><td><strong style="color:#be185d">Part D</strong></td><td>Prescription Drug</td><td>Outpatient prescription drugs</td><td>Plan premium required</td></tr>
+    </table>
+    <div class="highlight-box" style="margin-top:10px">
+      <h4>🧠 Memory Trick: A=Admit (hospital), B=Bills (outpatient), C=Choice (private plan), D=Drugs</h4>
+    </div>
+  </div>
+
+  <!-- MED Q5 -->
+  <div class="q-card" id="med-q5">
+    <div class="q-meta"><span class="q-tag recognition">Recognition</span><span class="q-num">Q5 of 28</span></div>
+    <div class="q-text">A Medicare patient is admitted for a 4-day inpatient hospital stay. Which Medicare Part covers this?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q5',0,true,'med-q5-r','med-q5-n',2)"><span class="opt-letter">A</span>Part A</button>
+      <button class="opt-btn" onclick="answerQ('med-q5',1,false,'med-q5-r','med-q5-n',2)"><span class="opt-letter">B</span>Part B</button>
+      <button class="opt-btn" onclick="answerQ('med-q5',2,false,'med-q5-r','med-q5-n',2)"><span class="opt-letter">C</span>Part C</button>
+      <button class="opt-btn" onclick="answerQ('med-q5',3,false,'med-q5-r','med-q5-n',2)"><span class="opt-letter">D</span>Part D</button>
+    </div>
+    <div class="rationale" id="med-q5-r"><h4>✅ Part A = Hospital (Inpatient)</h4><p>Part A covers inpatient hospital stays, skilled nursing facility (SNF) care, hospice, and some home health. The key word is <strong>INPATIENT</strong>. Outpatient/physician services → Part B. Part A has a deductible per benefit period (not per year!) — a critical CBCS detail.</p></div>
+    <button class="next-btn" id="med-q5-n" onclick="scrollToNext('med-q6')">Next Question →</button>
+  </div>
+
+  <!-- MED Q6 -->
+  <div class="q-card" id="med-q6">
+    <div class="q-meta"><span class="q-tag recognition">Recognition</span><span class="q-num">Q6 of 28</span></div>
+    <div class="q-text">A Medicare patient visits her physician for a routine annual wellness visit. Which Part of Medicare covers this?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q6',0,false,'med-q6-r','med-q6-n',2)"><span class="opt-letter">A</span>Part A</button>
+      <button class="opt-btn" onclick="answerQ('med-q6',1,true,'med-q6-r','med-q6-n',2)"><span class="opt-letter">B</span>Part B</button>
+      <button class="opt-btn" onclick="answerQ('med-q6',2,false,'med-q6-r','med-q6-n',2)"><span class="opt-letter">C</span>Part D</button>
+      <button class="opt-btn" onclick="answerQ('med-q6',3,false,'med-q6-r','med-q6-n',2)"><span class="opt-letter">D</span>Medigap</button>
+    </div>
+    <div class="rationale" id="med-q6-r"><h4>✅ Part B = Outpatient + Physician Visits</h4><p>Part B covers <strong>outpatient medical services</strong> including physician office visits, preventive services (including Annual Wellness Visits), lab tests, X-rays, durable medical equipment, and outpatient therapy. Preventive services covered at 100% under Part B include Annual Wellness Visits, mammograms, colonoscopies, and flu shots.</p></div>
+    <button class="next-btn" id="med-q6-n" onclick="scrollToNext('med-q7')">Next Question →</button>
+  </div>
+
+  <!-- MED Q7 -->
+  <div class="q-card application" id="med-q7">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q7 of 28</span></div>
+    <div class="q-scenario">A Medicare patient uses a home blood pressure monitor prescribed by her doctor. The monitor costs $120. She also uses a walker.</div>
+    <div class="q-text">Which Medicare Part covers durable medical equipment (DME) like blood pressure monitors and walkers?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q7',0,false,'med-q7-r','med-q7-n',2)"><span class="opt-letter">A</span>Part A — hospital equipment</button>
+      <button class="opt-btn" onclick="answerQ('med-q7',1,true,'med-q7-r','med-q7-n',2)"><span class="opt-letter">B</span>Part B — covers DME when medically necessary</button>
+      <button class="opt-btn" onclick="answerQ('med-q7',2,false,'med-q7-r','med-q7-n',2)"><span class="opt-letter">C</span>Part D — prescription items</button>
+      <button class="opt-btn" onclick="answerQ('med-q7',3,false,'med-q7-r','med-q7-n',2)"><span class="opt-letter">D</span>Medigap — supplemental coverage only</button>
+    </div>
+    <div class="rationale" id="med-q7-r"><h4>✅ Part B Covers DME</h4><p>Durable Medical Equipment (DME) is covered under <strong>Part B</strong> when medically necessary and ordered by a physician. DME includes: wheelchairs, walkers, hospital beds, blood glucose monitors, CPAP machines, blood pressure monitors, etc. Medicare typically covers 80% of approved DME cost after the Part B deductible.</p></div>
+    <button class="next-btn" id="med-q7-n" onclick="scrollToNext('med-q8')">Next Question →</button>
+  </div>
+
+  <!-- MED Q8 -->
+  <div class="q-card understanding" id="med-q8">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q8 of 28</span></div>
+    <div class="q-text">Medicare Advantage (Part C) is BEST described as:</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q8',0,false,'med-q8-r','med-q8-n',2)"><span class="opt-letter">A</span>A government supplement that fills Part A and B gaps</button>
+      <button class="opt-btn" onclick="answerQ('med-q8',1,true,'med-q8-r','med-q8-n',2)"><span class="opt-letter">B</span>A private health plan that provides Medicare benefits as an alternative to Original Medicare</button>
+      <button class="opt-btn" onclick="answerQ('med-q8',2,false,'med-q8-r','med-q8-n',2)"><span class="opt-letter">C</span>An additional prescription drug benefit</button>
+      <button class="opt-btn" onclick="answerQ('med-q8',3,false,'med-q8-r','med-q8-n',2)"><span class="opt-letter">D</span>A separate income-based assistance program</button>
+    </div>
+    <div class="rationale" id="med-q8-r"><h4>✅ Part C = Private Medicare Advantage Plans</h4><p>Medicare Advantage plans are offered by <strong>private insurance companies approved by Medicare</strong>. They must cover everything Original Medicare covers (Parts A+B) and usually include Part D. They often have lower cost-sharing but use <strong>network restrictions</strong> (HMO, PPO structures). Patients enrolled in Part C still have Medicare — they just get benefits through a private plan.</p></div>
+    <button class="next-btn" id="med-q8-n" onclick="scrollToNext('med-q9')">Next Question →</button>
+  </div>
+
+  <!-- CONCEPT: Enrollment Windows -->
+  <div class="concept-card amber">
+    <h3>📅 Medicare Enrollment Periods — CRITICAL FOR CBCS</h3>
+    <table class="mini-table">
+      <tr><th>Period</th><th>When</th><th>Who</th><th>Penalty If Missed?</th></tr>
+      <tr><td><strong>Initial Enrollment Period (IEP)</strong></td><td>3 months before turning 65 + birth month + 3 months after = <strong>7-month window</strong></td><td>New Medicare eligibles (age 65)</td><td>YES — late Part B penalty</td></tr>
+      <tr><td><strong>General Enrollment Period (GEP)</strong></td><td>January 1 – March 31 each year</td><td>Those who missed IEP</td><td>YES — 10% per year missed</td></tr>
+      <tr><td><strong>Special Enrollment Period (SEP)</strong></td><td>8 months after losing employer coverage</td><td>Those with delayed enrollment due to active employment</td><td>NO — no penalty</td></tr>
+      <tr><td><strong>Annual Enrollment Period (AEP)</strong></td><td>Oct 15 – Dec 7 each year</td><td>Switch between Medicare plans</td><td>Coverage changes Jan 1</td></tr>
+      <tr><td><strong>Open Enrollment Period (OEP)</strong></td><td>Jan 1 – Mar 31 (MA only)</td><td>Switch MA plans or return to original Medicare</td><td>One change allowed</td></tr>
+    </table>
+  </div>
+
+  <!-- MED Q9 -->
+  <div class="q-card" id="med-q9">
+    <div class="q-meta"><span class="q-tag recognition">Recognition</span><span class="q-num">Q9 of 28</span></div>
+    <div class="q-text">How long is the Initial Enrollment Period (IEP) for Medicare?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q9',0,false,'med-q9-r','med-q9-n',2)"><span class="opt-letter">A</span>3 months (birth month only)</button>
+      <button class="opt-btn" onclick="answerQ('med-q9',1,false,'med-q9-r','med-q9-n',2)"><span class="opt-letter">B</span>6 months around the 65th birthday</button>
+      <button class="opt-btn" onclick="answerQ('med-q9',2,true,'med-q9-r','med-q9-n',2)"><span class="opt-letter">C</span>7 months — 3 months before the birthday month, the birth month itself, and 3 months after</button>
+      <button class="opt-btn" onclick="answerQ('med-q9',3,false,'med-q9-r','med-q9-n',2)"><span class="opt-letter">D</span>12 months starting from the 65th birthday</button>
+    </div>
+    <div class="rationale" id="med-q9-r"><h4>✅ IEP = 7-Month Window</h4><p>The IEP is <strong>7 months total</strong>: 3 months before the birthday month + the birthday month + 3 months after. IMPORTANT: enrolling in the last 3 months means coverage starts later (up to 3-month delay). Best to enroll in the first 3 months or the birthday month for the earliest coverage start date.</p></div>
+    <button class="next-btn" id="med-q9-n" onclick="scrollToNext('med-q10')">Next Question →</button>
+  </div>
+
+  <!-- MED Q10 -->
+  <div class="q-card application" id="med-q10">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q10 of 28</span></div>
+    <div class="q-scenario">A patient turns 65 in September. She has no employer coverage. She does not enroll during her IEP (March–September, then October–November). She enrolls in February of the following year during the General Enrollment Period.</div>
+    <div class="q-text">What PENALTY does she face for late Part B enrollment?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q10',0,false,'med-q10-r','med-q10-n',2)"><span class="opt-letter">A</span>No penalty — she enrolled within the same year</button>
+      <button class="opt-btn" onclick="answerQ('med-q10',1,true,'med-q10-r','med-q10-n',2)"><span class="opt-letter">B</span>10% permanent premium surcharge for each 12-month period she was eligible but not enrolled</button>
+      <button class="opt-btn" onclick="answerQ('med-q10',2,false,'med-q10-r','med-q10-n',2)"><span class="opt-letter">C</span>She must pay back all unpaid premiums since age 65</button>
+      <button class="opt-btn" onclick="answerQ('med-q10',3,false,'med-q10-r','med-q10-n',2)"><span class="opt-letter">D</span>A one-time $500 fine</button>
+    </div>
+    <div class="rationale" id="med-q10-r"><h4>✅ 10% Per Year — And It's PERMANENT</h4><p>The Part B late enrollment penalty is <strong>10% added to the monthly premium for each full 12-month period</strong> she was eligible but didn't enroll. And this is <strong>permanent</strong> — she pays it for life. The penalty is added on top of the standard Part B premium. This does NOT apply to those with employer-sponsored coverage who qualify for SEP.</p></div>
+    <button class="next-btn" id="med-q10-n" onclick="scrollToNext('med-q11')">Next Question →</button>
+  </div>
+
+  <!-- MED Q11 -->
+  <div class="q-card understanding" id="med-q11">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q11 of 28</span></div>
+    <div class="q-text">A 67-year-old worked for a large employer until last month. He was covered by the employer's group health plan the entire time. He now wants to enroll in Medicare Part B. Which enrollment period applies WITHOUT a late penalty?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q11',0,false,'med-q11-r','med-q11-n',2)"><span class="opt-letter">A</span>General Enrollment Period (GEP) with a penalty</button>
+      <button class="opt-btn" onclick="answerQ('med-q11',1,true,'med-q11-r','med-q11-n',2)"><span class="opt-letter">B</span>Special Enrollment Period (SEP) — no penalty because he had creditable coverage</button>
+      <button class="opt-btn" onclick="answerQ('med-q11',2,false,'med-q11-r','med-q11-n',2)"><span class="opt-letter">C</span>Annual Enrollment Period — no penalty applies</button>
+      <button class="opt-btn" onclick="answerQ('med-q11',3,false,'med-q11-r','med-q11-n',2)"><span class="opt-letter">D</span>He must wait until the next IEP cycle</button>
+    </div>
+    <div class="rationale" id="med-q11-r"><h4>✅ SEP Protects Workers With Employer Coverage</h4><p>The <strong>Special Enrollment Period (SEP)</strong> allows people who delayed Medicare enrollment because they had <strong>active employer group coverage</strong> to enroll without penalty. He has <strong>8 months</strong> from the date his employment (or coverage) ends to enroll in Part B. This is the most important SEP scenario for the CBCS exam.</p></div>
+    <button class="next-btn" id="med-q11-n" onclick="scrollToNext('med-q12')">Next Question →</button>
+  </div>
+
+  <!-- MED Q12 -->
+  <div class="q-card analysis" id="med-q12">
+    <div class="q-meta"><span class="q-tag analysis">Analysis</span><span class="q-num">Q12 of 28</span></div>
+    <div class="q-text">HIGHER ORDER: A 66-year-old patient retired 9 months ago from a company with 25 employees. She did not enroll in Part B after retirement. She now wants to enroll. What is the CONSEQUENCE?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q12',0,false,'med-q12-r','med-q12-n',2)"><span class="opt-letter">A</span>She can use SEP — 9 months is within the 8-month window</button>
+      <button class="opt-btn" onclick="answerQ('med-q12',1,true,'med-q12-r','med-q12-n',2)"><span class="opt-letter">B</span>She missed the SEP (8-month window expired). She must use GEP (Jan–Mar) and will face a permanent late penalty</button>
+      <button class="opt-btn" onclick="answerQ('med-q12',2,false,'med-q12-r','med-q12-n',2)"><span class="opt-letter">C</span>She can enroll any time with no penalty since she had prior coverage</button>
+      <button class="opt-btn" onclick="answerQ('med-q12',3,false,'med-q12-r','med-q12-n',2)"><span class="opt-letter">D</span>Her employer is required to reinstate her group coverage</button>
+    </div>
+    <div class="rationale" id="med-q12-r"><h4>✅ SEP Is 8 Months — 9 Months = Missed It!</h4><p>The SEP window is <strong>exactly 8 months</strong> from the end of employment or employer coverage. At 9 months post-retirement, she has <strong>missed the SEP</strong>. She must now wait for the GEP (Jan 1–Mar 31) and will face the <strong>10% permanent penalty</strong> for each year she was eligible without Part B. This is a high-stakes timing mistake.</p></div>
+    <button class="next-btn" id="med-q12-n" onclick="scrollToNext('med-q13')">Next Question →</button>
+  </div>
+
+  <!-- MED Q13 -->
+  <div class="q-card" id="med-q13">
+    <div class="q-meta"><span class="q-tag recognition">Recognition</span><span class="q-num">Q13 of 28</span></div>
+    <div class="q-text">During which dates does the Annual Enrollment Period (AEP) occur, allowing Medicare beneficiaries to switch plans?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q13',0,false,'med-q13-r','med-q13-n',2)"><span class="opt-letter">A</span>January 1 – March 31</button>
+      <button class="opt-btn" onclick="answerQ('med-q13',1,false,'med-q13-r','med-q13-n',2)"><span class="opt-letter">B</span>July 1 – September 30</button>
+      <button class="opt-btn" onclick="answerQ('med-q13',2,true,'med-q13-r','med-q13-n',2)"><span class="opt-letter">C</span>October 15 – December 7</button>
+      <button class="opt-btn" onclick="answerQ('med-q13',3,false,'med-q13-r','med-q13-n',2)"><span class="opt-letter">D</span>November 1 – January 31</button>
+    </div>
+    <div class="rationale" id="med-q13-r"><h4>✅ AEP = Oct 15 – Dec 7 (Coverage Starts Jan 1)</h4><p>The Annual Enrollment Period runs <strong>October 15 through December 7</strong> each year. Changes take effect January 1. During AEP, beneficiaries can: switch from Original Medicare to MA, switch MA plans, add/drop Part D, or return to Original Medicare. This is the main plan-switching window.</p></div>
+    <button class="next-btn" id="med-q13-n" onclick="scrollToNext('med-q14')">Next Question →</button>
+  </div>
+
+  <!-- CONCEPT: Original vs. Medicare Advantage -->
+  <div class="concept-card">
+    <h3>⚔️ Original Medicare vs. Medicare Advantage</h3>
+    <table class="compare-table">
+      <thead><tr><th>Feature</th><th>Original Medicare (A+B)</th><th>Medicare Advantage (Part C)</th></tr></thead>
+      <tbody>
+        <tr><td>Who provides it?</td><td class="highlight">Federal government (CMS)</td><td>Private insurer (approved by CMS)</td></tr>
+        <tr><td>Provider choice</td><td class="highlight">Any Medicare-accepting provider</td><td>Usually network-restricted</td></tr>
+        <tr><td>Referrals needed?</td><td class="highlight">No</td><td>Often yes (HMO structure)</td></tr>
+        <tr><td>Extra benefits?</td><td>No (dental, vision = extra)</td><td class="highlight">Often includes dental, vision, hearing</td></tr>
+        <tr><td>Cost structure</td><td>Deductibles + 20% coinsurance</td><td class="highlight">Often copays, may have lower out-of-pocket</td></tr>
+        <tr><td>Geographic coverage</td><td class="highlight">Nationwide</td><td>Plan's service area only</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- MED Q14 -->
+  <div class="q-card application" id="med-q14">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q14 of 28</span></div>
+    <div class="q-scenario">A snowbird Medicare patient spends winters in Florida and summers in Minnesota. She wants coverage at doctors in both states without restriction.</div>
+    <div class="q-text">Which Medicare option is BEST for her situation?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q14',0,true,'med-q14-r','med-q14-n',2)"><span class="opt-letter">A</span>Original Medicare (Parts A+B) — accepts any Medicare provider nationwide</button>
+      <button class="opt-btn" onclick="answerQ('med-q14',1,false,'med-q14-r','med-q14-n',2)"><span class="opt-letter">B</span>Medicare Advantage HMO — broadest national network</button>
+      <button class="opt-btn" onclick="answerQ('med-q14',2,false,'med-q14-r','med-q14-n',2)"><span class="opt-letter">C</span>Medicare Advantage EPO — covers emergencies nationwide</button>
+      <button class="opt-btn" onclick="answerQ('med-q14',3,false,'med-q14-r','med-q14-n',2)"><span class="opt-letter">D</span>Part D only covers both states</button>
+    </div>
+    <div class="rationale" id="med-q14-r"><h4>✅ Original Medicare = Nationwide Flexibility</h4><p>Original Medicare accepts <strong>any provider who accepts Medicare assignment</strong>, anywhere in the US. This is ideal for travelers and snowbirds. Medicare Advantage plans typically limit coverage to a geographic service area. For routine care outside the plan's area, an MA plan offers little to no coverage — only emergencies are protected.</p></div>
+    <button class="next-btn" id="med-q14-n" onclick="scrollToNext('med-q15')">Next Question →</button>
+  </div>
+
+  <!-- MED Q15 -->
+  <div class="q-card understanding" id="med-q15">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q15 of 28</span></div>
+    <div class="q-text">Under Original Medicare Part B, after the patient meets the annual deductible, Medicare typically pays what percentage of approved services?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q15',0,false,'med-q15-r','med-q15-n',2)"><span class="opt-letter">A</span>100%</button>
+      <button class="opt-btn" onclick="answerQ('med-q15',1,false,'med-q15-r','med-q15-n',2)"><span class="opt-letter">B</span>70%</button>
+      <button class="opt-btn" onclick="answerQ('med-q15',2,true,'med-q15-r','med-q15-n',2)"><span class="opt-letter">C</span>80%</button>
+      <button class="opt-btn" onclick="answerQ('med-q15',3,false,'med-q15-r','med-q15-n',2)"><span class="opt-letter">D</span>50%</button>
+    </div>
+    <div class="rationale" id="med-q15-r"><h4>✅ Medicare Part B = 80/20 Split</h4><p>After the annual Part B deductible is met, Medicare pays <strong>80%</strong> of approved charges. The patient (or supplemental insurance) pays the remaining <strong>20% coinsurance</strong>. This 20% can be substantial for expensive services — which is why many beneficiaries buy Medigap to cover this gap.</p></div>
+    <button class="next-btn" id="med-q15-n" onclick="scrollToNext('med-q16')">Next Question →</button>
+  </div>
+
+  <!-- RAPID FIRE MEDICARE -->
+  <div class="divider"><div class="divider-line"></div><div class="divider-label">⚡ MEDICARE RAPID FIRE — 13 More Questions!</div><div class="divider-line"></div></div>
+
+  <div class="q-card" id="med-q16">
+    <div class="q-meta"><span class="q-tag recognition">Recognition</span><span class="q-num">Q16 of 28</span></div>
+    <div class="q-text">Medicare Part A deductible is applied per:</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q16',0,false,'med-q16-r','med-q16-n',2)"><span class="opt-letter">A</span>Calendar year (January–December)</button>
+      <button class="opt-btn" onclick="answerQ('med-q16',1,true,'med-q16-r','med-q16-n',2)"><span class="opt-letter">B</span>Benefit period (each hospital admission episode)</button>
+      <button class="opt-btn" onclick="answerQ('med-q16',2,false,'med-q16-r','med-q16-n',2)"><span class="opt-letter">C</span>Lifetime — one-time deductible</button>
+      <button class="opt-btn" onclick="answerQ('med-q16',3,false,'med-q16-r','med-q16-n',2)"><span class="opt-letter">D</span>Per physician visit</button>
+    </div>
+    <div class="rationale" id="med-q16-r"><h4>✅ Part A Deductible = Per Benefit Period</h4><p>Part A deductible applies per <strong>benefit period</strong> — which begins the day you're admitted as inpatient and ends after 60 consecutive days without inpatient/SNF care. A patient could pay multiple Part A deductibles in one calendar year if they have multiple hospital stays separated by 60+ days.</p></div>
+    <button class="next-btn" id="med-q16-n" onclick="scrollToNext('med-q17')">Next Question →</button>
+  </div>
+
+  <div class="q-card application" id="med-q17">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q17 of 28</span></div>
+    <div class="q-text">A Medicare patient is in a Skilled Nursing Facility (SNF). Under Part A, days 21-100 of the SNF stay require:</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q17',0,false,'med-q17-r','med-q17-n',2)"><span class="opt-letter">A</span>Full patient payment — Medicare covers days 1-20 only</button>
+      <button class="opt-btn" onclick="answerQ('med-q17',1,true,'med-q17-r','med-q17-n',2)"><span class="opt-letter">B</span>A daily coinsurance payment from the patient (Medicare pays the rest)</button>
+      <button class="opt-btn" onclick="answerQ('med-q17',2,false,'med-q17-r','med-q17-n',2)"><span class="opt-letter">C</span>Nothing — Medicare covers all 100 days at 100%</button>
+      <button class="opt-btn" onclick="answerQ('med-q17',3,false,'med-q17-r','med-q17-n',2)"><span class="opt-letter">D</span>Transfer to a Medicare Advantage plan</button>
+    </div>
+    <div class="rationale" id="med-q17-r"><h4>✅ SNF Cost-Sharing: Days 1-20 Free, Days 21-100 = Daily Coinsurance</h4><p>Under Part A SNF coverage: Days 1-20 = Medicare pays 100%. Days 21-100 = patient pays daily coinsurance (substantial amount, changes annually). After day 100 = Medicare pays nothing; patient pays 100%. This is a very common CBCS question about Part A SNF benefits.</p></div>
+    <button class="next-btn" id="med-q17-n" onclick="scrollToNext('med-q18')">Next Question →</button>
+  </div>
+
+  <div class="q-card understanding" id="med-q18">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q18 of 28</span></div>
+    <div class="q-text">Hospice care under Medicare Part A is covered when:</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q18',0,false,'med-q18-r','med-q18-n',2)"><span class="opt-letter">A</span>A patient needs intensive hospital treatment for a terminal illness</button>
+      <button class="opt-btn" onclick="answerQ('med-q18',1,true,'med-q18-r','med-q18-n',2)"><span class="opt-letter">B</span>A physician certifies the patient has a terminal illness with a life expectancy of 6 months or less, and the patient chooses comfort care</button>
+      <button class="opt-btn" onclick="answerQ('med-q18',2,false,'med-q18-r','med-q18-n',2)"><span class="opt-letter">C</span>The patient has been in the hospital for over 60 days</button>
+      <button class="opt-btn" onclick="answerQ('med-q18',3,false,'med-q18-r','med-q18-n',2)"><span class="opt-letter">D</span>The patient's family requests it regardless of prognosis</button>
+    </div>
+    <div class="rationale" id="med-q18-r"><h4>✅ Hospice = Terminal + 6-Month Prognosis + Patient Choice</h4><p>Medicare hospice requires: (1) physician certification of terminal illness with 6-month prognosis if disease runs its normal course, and (2) patient elects hospice care (comfort-focused, NOT curative). The patient gives up Medicare-covered curative treatment for the terminal condition in exchange for comprehensive hospice services.</p></div>
+    <button class="next-btn" id="med-q18-n" onclick="scrollToNext('med-q19')">Next Question →</button>
+  </div>
+
+  <div class="q-card analysis" id="med-q19">
+    <div class="q-meta"><span class="q-tag analysis">Analysis</span><span class="q-num">Q19 of 28</span></div>
+    <div class="q-text">A patient has Medicare and asks if Medicare covers routine dental work. What is the CORRECT answer?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q19',0,false,'med-q19-r','med-q19-n',2)"><span class="opt-letter">A</span>Yes — Part B covers all dental services</button>
+      <button class="opt-btn" onclick="answerQ('med-q19',1,false,'med-q19-r','med-q19-n',2)"><span class="opt-letter">B</span>Yes — Part A covers dental during hospital admissions</button>
+      <button class="opt-btn" onclick="answerQ('med-q19',2,true,'med-q19-r','med-q19-n',2)"><span class="opt-letter">C</span>No — Original Medicare does NOT cover routine dental; some Medicare Advantage plans may include it</button>
+      <button class="opt-btn" onclick="answerQ('med-q19',3,false,'med-q19-r','med-q19-n',2)"><span class="opt-letter">D</span>Only if medically necessary dental work related to cancer treatment</button>
+    </div>
+    <div class="rationale" id="med-q19-r"><h4>✅ Original Medicare Excludes Routine Dental</h4><p>Original Medicare (Parts A and B) does <strong>NOT cover routine dental care</strong> — no cleanings, fillings, extractions, or dentures. Exception: dental services that are an integral part of a covered medical procedure (e.g., jaw reconstruction after accident) may be covered. Many Medicare Advantage plans ADD dental as a benefit — a key selling point of Part C.</p></div>
+    <button class="next-btn" id="med-q19-n" onclick="scrollToNext('med-q20')">Next Question →</button>
+  </div>
+
+  <div class="q-card application" id="med-q20">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q20 of 28</span></div>
+    <div class="q-scenario">A provider sees a Medicare patient for an office visit. The provider is NOT enrolled in Medicare (non-participating, opted out). The patient does not know this.</div>
+    <div class="q-text">What is the billing consequence for this situation?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q20',0,false,'med-q20-r','med-q20-n',2)"><span class="opt-letter">A</span>The provider bills Medicare normally and gets paid at a reduced rate</button>
+      <button class="opt-btn" onclick="answerQ('med-q20',1,true,'med-q20-r','med-q20-n',2)"><span class="opt-letter">B</span>If the provider opted out, they cannot bill Medicare at all and must have a private contract with the patient</button>
+      <button class="opt-btn" onclick="answerQ('med-q20',2,false,'med-q20-r','med-q20-n',2)"><span class="opt-letter">C</span>The claim is denied but the patient gets a refund</button>
+      <button class="opt-btn" onclick="answerQ('med-q20',3,false,'med-q20-r','med-q20-n',2)"><span class="opt-letter">D</span>The patient's Part B deductible is waived</button>
+    </div>
+    <div class="rationale" id="med-q20-r"><h4>✅ Opted-Out Providers Cannot Submit Medicare Claims</h4><p>Providers who have <strong>opted out of Medicare</strong> must have a signed private contract with patients and cannot bill Medicare at all. Patients cannot use Medicare benefits at opt-out providers. This is different from a <strong>non-participating provider</strong>, who can still bill Medicare but at reduced rates (95% of approved amount) and may balance bill within limits.</p></div>
+    <button class="next-btn" id="med-q20-n" onclick="scrollToNext('med-q21')">Next Question →</button>
+  </div>
+
+  <div class="q-card analysis" id="med-q21">
+    <div class="q-meta"><span class="q-tag analysis">Analysis</span><span class="q-num">Q21 of 28</span></div>
+    <div class="q-text">A patient enrolled in Medicare Advantage (Part C) seeks emergency care at a hospital that is NOT in their MA plan's network. What should the billing specialist do?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q21',0,false,'med-q21-r','med-q21-n',2)"><span class="opt-letter">A</span>Bill Original Medicare (CMS) directly — Part C emergencies revert to federal billing</button>
+      <button class="opt-btn" onclick="answerQ('med-q21',1,true,'med-q21-r','med-q21-n',2)"><span class="opt-letter">B</span>Bill the Medicare Advantage plan — MA plans must cover emergency care regardless of network</button>
+      <button class="opt-btn" onclick="answerQ('med-q21',2,false,'med-q21-r','med-q21-n',2)"><span class="opt-letter">C</span>Bill the patient directly — emergencies outside network are patient responsibility</button>
+      <button class="opt-btn" onclick="answerQ('med-q21',3,false,'med-q21-r','med-q21-n',2)"><span class="opt-letter">D</span>Submit to both Original Medicare and the MA plan simultaneously</button>
+    </div>
+    <div class="rationale" id="med-q21-r"><h4>✅ Bill the MA Plan — Emergency Coverage Is Required</h4><p>Medicare Advantage plans are required by federal law to cover <strong>emergency care regardless of network</strong>. The hospital should bill the patient's MA plan (not CMS directly). Patients enrolled in Part C lose access to Original Medicare billing — their MA plan IS their Medicare coverage. Always bill the MA plan for Part C enrollees.</p></div>
+    <button class="next-btn" id="med-q21-n" onclick="scrollToNext('med-q22')">Next Question →</button>
+  </div>
+
+  <div class="q-card understanding" id="med-q22">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q22 of 28</span></div>
+    <div class="q-text">Medicare Secondary Payer (MSP) rules require that Medicare pays SECONDARY when a patient has which of the following?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q22',0,false,'med-q22-r','med-q22-n',2)"><span class="opt-letter">A</span>A Medigap supplement plan</button>
+      <button class="opt-btn" onclick="answerQ('med-q22',1,true,'med-q22-r','med-q22-n',2)"><span class="opt-letter">B</span>Active employer group coverage through a company with 20+ employees</button>
+      <button class="opt-btn" onclick="answerQ('med-q22',2,false,'med-q22-r','med-q22-n',2)"><span class="opt-letter">C</span>Medicaid as the only other coverage</button>
+      <button class="opt-btn" onclick="answerQ('med-q22',3,false,'med-q22-r','med-q22-n',2)"><span class="opt-letter">D</span>A Part D prescription drug plan</button>
+    </div>
+    <div class="rationale" id="med-q22-r"><h4>✅ MSP: Employer Group Plan (20+) = Primary, Medicare = Secondary</h4><p>Medicare Secondary Payer (MSP) law requires that when a Medicare patient has active employer group health coverage through a company with <strong>20 or more employees</strong>, that employer plan is <strong>primary</strong> and Medicare is secondary. Small employers (under 20) = Medicare is primary. Medigap always pays after Medicare — it's never primary over Medicare.</p></div>
+    <button class="next-btn" id="med-q22-n" onclick="scrollToNext('med-q23')">Next Question →</button>
+  </div>
+
+  <div class="q-card application" id="med-q23">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q23 of 28</span></div>
+    <div class="q-scenario">A 67-year-old Medicare patient is still working part-time at a company with 8 employees. The company offers a group health plan.</div>
+    <div class="q-text">Under MSP rules, which insurance is PRIMARY?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q23',0,false,'med-q23-r','med-q23-n',2)"><span class="opt-letter">A</span>The employer group plan (8 employees = any size triggers MSP)</button>
+      <button class="opt-btn" onclick="answerQ('med-q23',1,true,'med-q23-r','med-q23-n',2)"><span class="opt-letter">B</span>Medicare is PRIMARY because the employer has fewer than 20 employees</button>
+      <button class="opt-btn" onclick="answerQ('med-q23',2,false,'med-q23-r','med-q23-n',2)"><span class="opt-letter">C</span>Both pay equally at the same time</button>
+      <button class="opt-btn" onclick="answerQ('med-q23',3,false,'med-q23-r','med-q23-n',2)"><span class="opt-letter">D</span>The patient chooses which is primary</button>
+    </div>
+    <div class="rationale" id="med-q23-r"><h4>✅ Fewer Than 20 Employees = Medicare Is Primary!</h4><p>MSP rules: for companies with <strong>fewer than 20 employees</strong>, Medicare is the <strong>primary payer</strong> and the small employer plan is secondary. The 20-employee threshold is critical. Medicare first → employer plan picks up the remainder. This protects small businesses from large claims.</p></div>
+    <button class="next-btn" id="med-q23-n" onclick="scrollToNext('med-q24')">Next Question →</button>
+  </div>
+
+  <div class="q-card understanding" id="med-q24">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q24 of 28</span></div>
+    <div class="q-text">What is the Medicare timely filing deadline for submitting initial claims?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q24',0,false,'med-q24-r','med-q24-n',2)"><span class="opt-letter">A</span>90 days from date of service</button>
+      <button class="opt-btn" onclick="answerQ('med-q24',1,false,'med-q24-r','med-q24-n',2)"><span class="opt-letter">B</span>6 months from date of service</button>
+      <button class="opt-btn" onclick="answerQ('med-q24',2,true,'med-q24-r','med-q24-n',2)"><span class="opt-letter">C</span>1 year (12 months) from date of service</button>
+      <button class="opt-btn" onclick="answerQ('med-q24',3,false,'med-q24-r','med-q24-n',2)"><span class="opt-letter">D</span>2 years from date of service</button>
+    </div>
+    <div class="rationale" id="med-q24-r"><h4>✅ Medicare = 1 Year Timely Filing</h4><p>Medicare requires claims to be submitted within <strong>1 calendar year (12 months)</strong> from the date of service. Claims submitted after this window are denied without recourse — the provider typically cannot bill the patient either. This is why ongoing claim tracking is essential in billing operations.</p></div>
+    <button class="next-btn" id="med-q24-n" onclick="scrollToNext('med-q25')">Next Question →</button>
+  </div>
+
+  <div class="q-card analysis" id="med-q25">
+    <div class="q-meta"><span class="q-tag analysis">Analysis</span><span class="q-num">Q25 of 28</span></div>
+    <div class="q-text">HIGHER ORDER: A billing specialist discovers that a Medicare claim from 14 months ago was never submitted due to a software error. What is the likely outcome?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q25',0,false,'med-q25-r','med-q25-n',2)"><span class="opt-letter">A</span>Medicare will accept it with a late penalty fee</button>
+      <button class="opt-btn" onclick="answerQ('med-q25',1,false,'med-q25-r','med-q25-n',2)"><span class="opt-letter">B</span>Medicare will process it after a formal appeals review</button>
+      <button class="opt-btn" onclick="answerQ('med-q25',2,true,'med-q25-r','med-q25-n',2)"><span class="opt-letter">C</span>The claim will be denied — past the 1-year timely filing limit; provider cannot collect from patient either</button>
+      <button class="opt-btn" onclick="answerQ('med-q25',3,false,'med-q25-r','med-q25-n',2)"><span class="opt-letter">D</span>The patient's secondary insurance may pay instead</button>
+    </div>
+    <div class="rationale" id="med-q25-r"><h4>✅ Timely Filing Denial = Unrecoverable Revenue</h4><p>At 14 months, the claim is <strong>outside Medicare's 1-year timely filing window</strong>. The claim will be denied and the denial is generally <strong>not appealable on merit</strong> (the reason for the delay must meet very limited exceptions). The provider cannot balance bill the patient for this amount. This is pure revenue loss — a cautionary tale for monitoring claim submission workflows.</p></div>
+    <button class="next-btn" id="med-q25-n" onclick="scrollToNext('med-q26')">Next Question →</button>
+  </div>
+
+  <div class="q-card" id="med-q26">
+    <div class="q-meta"><span class="q-tag recognition">Recognition</span><span class="q-num">Q26 of 28</span></div>
+    <div class="q-text">Which of the following services is covered under Medicare Part B? (Select the BEST answer)</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q26',0,false,'med-q26-r','med-q26-n',2)"><span class="opt-letter">A</span>Inpatient psychiatric hospitalization</button>
+      <button class="opt-btn" onclick="answerQ('med-q26',1,false,'med-q26-r','med-q26-n',2)"><span class="opt-letter">B</span>Skilled nursing facility (SNF) care</button>
+      <button class="opt-btn" onclick="answerQ('med-q26',2,true,'med-q26-r','med-q26-n',2)"><span class="opt-letter">C</span>Outpatient physical therapy</button>
+      <button class="opt-btn" onclick="answerQ('med-q26',3,false,'med-q26-r','med-q26-n',2)"><span class="opt-letter">D</span>Long-term nursing home care</button>
+    </div>
+    <div class="rationale" id="med-q26-r"><h4>✅ Part B = Outpatient Therapy</h4><p>Part B covers outpatient services including outpatient physical, occupational, and speech therapy. Inpatient psych and SNF = Part A. IMPORTANT: Medicare does NOT cover long-term custodial nursing home care — only skilled care when medically necessary. This is a common patient misconception that billing specialists must understand.</p></div>
+    <button class="next-btn" id="med-q26-n" onclick="scrollToNext('med-q27')">Next Question →</button>
+  </div>
+
+  <div class="q-card application" id="med-q27">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q27 of 28</span></div>
+    <div class="q-scenario">A patient has Original Medicare and no supplemental plan. His physician orders an MRI. Medicare approves $800 of the $1,000 billed charge. He has met his annual Part B deductible.</div>
+    <div class="q-text">How much does the patient owe in coinsurance for this MRI?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q27',0,false,'med-q27-r','med-q27-n',2)"><span class="opt-letter">A</span>$200 (the non-approved portion)</button>
+      <button class="opt-btn" onclick="answerQ('med-q27',1,false,'med-q27-r','med-q27-n',2)"><span class="opt-letter">B</span>$0 — deductible already met</button>
+      <button class="opt-btn" onclick="answerQ('med-q27',2,true,'med-q27-r','med-q27-n',2)"><span class="opt-letter">C</span>$160 (20% of the $800 Medicare-approved amount)</button>
+      <button class="opt-btn" onclick="answerQ('med-q27',3,false,'med-q27-r','med-q27-n',2)"><span class="opt-letter">D</span>$100 (20% of $1,000 billed charge)</button>
+    </div>
+    <div class="rationale" id="med-q27-r"><h4>✅ Coinsurance Is 20% of the APPROVED Amount</h4><p>Calculation: <strong>20% × $800 approved = $160 patient coinsurance</strong>. Medicare pays $640 (80%). The provider cannot bill the patient for the non-approved $200 if they are a participating provider (contractual write-off). Patient owes: $160. Medicare pays: $640. Write-off: $200. This math pattern appears frequently on the CBCS!</p></div>
+    <button class="next-btn" id="med-q27-n" onclick="scrollToNext('med-q28')">Next Question →</button>
+  </div>
+
+  <div class="q-card analysis" id="med-q28">
+    <div class="q-meta"><span class="q-tag analysis">Analysis</span><span class="q-num">Q28 of 28</span></div>
+    <div class="q-text">HIGHER ORDER: Why is it important for a billing specialist to ask Medicare patients whether they are enrolled in Original Medicare or a Medicare Advantage plan?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('med-q28',0,false,'med-q28-r','med-q28-n',2)"><span class="opt-letter">A</span>MA patients always pay higher copays so collection is easier</button>
+      <button class="opt-btn" onclick="answerQ('med-q28',1,true,'med-q28-r','med-q28-n',2)"><span class="opt-letter">B</span>The claim must be submitted to different payers — Original Medicare claims go to CMS; MA claims go to the private plan — and prior authorization requirements differ</button>
+      <button class="opt-btn" onclick="answerQ('med-q28',2,false,'med-q28-r','med-q28-n',2)"><span class="opt-letter">C</span>MA patients don't qualify for preventive services</button>
+      <button class="opt-btn" onclick="answerQ('med-q28',3,false,'med-q28-r','med-q28-n',2)"><span class="opt-letter">D</span>CMS processes all Medicare claims regardless of plan type</button>
+    </div>
+    <div class="rationale" id="med-q28-r"><h4>✅ Plan Type Determines WHO Gets the Claim</h4><p>Original Medicare → bill CMS (MAC). Medicare Advantage → bill the private MA plan (e.g., Humana, UnitedHealth). Submitting to the wrong entity = denial. Additionally, MA plans often require <strong>prior authorizations</strong> that Original Medicare does not. Identifying the correct plan type is a critical front-end function that prevents costly billing errors.</p></div>
+    <button class="next-btn" id="med-q28-n" onclick="showSectionComplete(2)">🎉 Medicare Section Complete!</button>
+  </div>
+
+  <div id="section-complete-2" style="display:none">
+    <div style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);border-radius:20px;padding:28px;text-align:center;margin-top:20px">
+      <div style="font-size:3rem;margin-bottom:12px">⭐</div>
+      <h3 style="font-family:'Sora',sans-serif;color:#1e3a8a;margin-bottom:8px">Medicare Master Achieved!</h3>
+      <p style="color:#374151;margin-bottom:16px">You've completed all 28 Medicare questions. Now tackle Medicaid & Government Programs!</p>
+      <button onclick="showTab(3)" style="background:linear-gradient(135deg,#1d4ed8,#1e40af);color:#fff;border:none;border-radius:10px;padding:14px 28px;font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;cursor:pointer">Medicaid & Gov Programs →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TAB 4: MEDICAID & GOVERNMENT PROGRAMS -->
+<!-- ============================================================ -->
+<section class="tab-section" id="tab-3">
+  <div class="section-hero" style="background:linear-gradient(135deg,#059669,#0d9488)">
+    <h2>🟢 Medicaid & Government Programs</h2>
+    <p>State-administered, federally funded — Medicaid is not just "low-income Medicare." Master the differences.</p>
+    <div class="hero-icon">🏛️</div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Medicaid Progress</span><span id="prog-3">0 / 20 questions</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill-3" style="width:0%"></div></div>
+  </div>
+
+  <!-- CONCEPT: Medicaid Overview -->
+  <div class="concept-card green">
+    <h3>🟢 What Is Medicaid?</h3>
+    <p>Medicaid is a <strong>joint federal-state program</strong> that provides health coverage to low-income individuals. Unlike Medicare, it is <strong>income-based (means-tested)</strong> and <strong>state-administered</strong> — which means rules vary by state.</p>
+    <table class="mini-table" style="margin-top:10px">
+      <tr><th>Feature</th><th>Medicaid</th></tr>
+      <tr><td>Administered by</td><td>Each state (within federal guidelines)</td></tr>
+      <tr><td>Funded by</td><td>Joint federal + state</td></tr>
+      <tr><td>Eligibility basis</td><td>Income + other criteria</td></tr>
+      <tr><td>Based on</td><td>Financial need (means-tested)</td></tr>
+      <tr><td>Premium</td><td>Generally none (may be small for some groups)</td></tr>
+    </table>
+  </div>
+
+  <!-- MC Q1 -->
+  <div class="q-card" id="mc-q1">
+    <div class="q-meta"><span class="q-tag recognition">Recognition</span><span class="q-num">Q1 of 20</span></div>
+    <div class="q-text">Medicaid eligibility is primarily based on:</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q1',0,false,'mc-q1-r','mc-q1-n',3)"><span class="opt-letter">A</span>Age — must be 65 or older</button>
+      <button class="opt-btn" onclick="answerQ('mc-q1',1,false,'mc-q1-r','mc-q1-n',3)"><span class="opt-letter">B</span>Employment status — must be unemployed</button>
+      <button class="opt-btn" onclick="answerQ('mc-q1',2,true,'mc-q1-r','mc-q1-n',3)"><span class="opt-letter">C</span>Income and other financial need criteria (means-tested)</button>
+      <button class="opt-btn" onclick="answerQ('mc-q1',3,false,'mc-q1-r','mc-q1-n',3)"><span class="opt-letter">D</span>Disability status — must have SSDI</button>
+    </div>
+    <div class="rationale" id="mc-q1-r"><h4>✅ Medicaid = Means-Tested (Income-Based)</h4><p>Unlike Medicare (which is age/disability based), Medicaid is <strong>means-tested</strong> — eligibility depends primarily on <strong>income</strong> relative to the Federal Poverty Level (FPL). States also consider factors like household size, citizenship, and residency. The ACA expanded Medicaid to include adults up to 138% FPL in participating states.</p></div>
+    <button class="next-btn" id="mc-q1-n" onclick="scrollToNext('mc-q2')">Next Question →</button>
+  </div>
+
+  <!-- MC Q2 -->
+  <div class="q-card understanding" id="mc-q2">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q2 of 20</span></div>
+    <div class="q-text">Which of the following BEST explains why Medicaid billing rules vary from state to state?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q2',0,false,'mc-q2-r','mc-q2-n',3)"><span class="opt-letter">A</span>Medicare lets states override all federal rules</button>
+      <button class="opt-btn" onclick="answerQ('mc-q2',1,true,'mc-q2-r','mc-q2-n',3)"><span class="opt-letter">B</span>Medicaid is state-administered within federal guidelines — states have flexibility to set eligibility criteria, covered services, and payment rates</button>
+      <button class="opt-btn" onclick="answerQ('mc-q2',2,false,'mc-q2-r','mc-q2-n',3)"><span class="opt-letter">C</span>Each state funds Medicaid entirely without federal support</button>
+      <button class="opt-btn" onclick="answerQ('mc-q2',3,false,'mc-q2-r','mc-q2-n',3)"><span class="opt-letter">D</span>CMS requires states to use different rules to prevent fraud</button>
+    </div>
+    <div class="rationale" id="mc-q2-r"><h4>✅ State Flexibility Within Federal Framework</h4><p>Medicaid is a <strong>cooperative federal-state program</strong>. The federal government sets minimum requirements, but states have considerable flexibility to expand coverage, set their own fee schedules, and administer benefits. This is why a Medicaid specialist in Texas follows different rules than one in California. Always verify state-specific Medicaid rules!</p></div>
+    <button class="next-btn" id="mc-q2-n" onclick="scrollToNext('mc-q3')">Next Question →</button>
+  </div>
+
+  <!-- COMPARISON CONCEPT -->
+  <div class="concept-card">
+    <h3>⚔️ Medicare vs. Medicaid — The Most Tested Comparison!</h3>
+    <table class="compare-table">
+      <thead><tr><th>Feature</th><th>Medicare</th><th>Medicaid</th></tr></thead>
+      <tbody>
+        <tr><td>Who administers?</td><td class="highlight">Federal (CMS)</td><td>States (with federal funding)</td></tr>
+        <tr><td>Eligibility basis</td><td class="highlight">Age (65+) or disability/ESRD/ALS</td><td>Income/financial need</td></tr>
+        <tr><td>Income requirement?</td><td class="highlight">No income requirement</td><td>Yes — means-tested</td></tr>
+        <tr><td>Age requirement?</td><td class="highlight">Yes (primarily 65+)</td><td>No age requirement</td></tr>
+        <tr><td>Premium?</td><td>Part B has premium</td><td class="highlight">Generally none</td></tr>
+        <tr><td>Payer order</td><td class="highlight">Pays before Medicaid</td><td>Always last resort</td></tr>
+        <tr><td>Funded by?</td><td class="highlight">Federal payroll taxes + premiums</td><td>Joint federal + state taxes</td></tr>
+        <tr><td>Billing claim form</td><td>CMS-1500 or UB-04</td><td>CMS-1500 or UB-04 (state rules)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- MC Q3 -->
+  <div class="q-card" id="mc-q3">
+    <div class="q-meta"><span class="q-tag recognition">Recognition</span><span class="q-num">Q3 of 20</span></div>
+    <div class="q-text">Which BEST distinguishes Medicare from Medicaid?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q3',0,false,'mc-q3-r','mc-q3-n',3)"><span class="opt-letter">A</span>Medicare is state-run; Medicaid is federally run</button>
+      <button class="opt-btn" onclick="answerQ('mc-q3',1,false,'mc-q3-r','mc-q3-n',3)"><span class="opt-letter">B</span>Both are income-based programs for low-income patients</button>
+      <button class="opt-btn" onclick="answerQ('mc-q3',2,true,'mc-q3-r','mc-q3-n',3)"><span class="opt-letter">C</span>Medicare is federally run and based on age/disability; Medicaid is state-run and based on income</button>
+      <button class="opt-btn" onclick="answerQ('mc-q3',3,false,'mc-q3-r','mc-q3-n',3)"><span class="opt-letter">D</span>Medicare covers children; Medicaid covers the elderly</button>
+    </div>
+    <div class="rationale" id="mc-q3-r"><h4>✅ The Classic Distinction</h4><p>This is one of the most tested comparisons on the CBCS: Medicare = federal, age/disability-based. Medicaid = state-administered (joint funding), income-based. They overlap only for "dual eligible" patients who qualify for both — and in that case, Medicare always pays first.</p></div>
+    <button class="next-btn" id="mc-q3-n" onclick="scrollToNext('mc-q4')">Next Question →</button>
+  </div>
+
+  <!-- MC Q4 -->
+  <div class="q-card application" id="mc-q4">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q4 of 20</span></div>
+    <div class="q-scenario">A 32-year-old single mother of two earns $18,000/year. She has no employer coverage. She applies for health insurance assistance.</div>
+    <div class="q-text">Which program is she MOST likely to qualify for?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q4',0,false,'mc-q4-r','mc-q4-n',3)"><span class="opt-letter">A</span>Medicare Part B</button>
+      <button class="opt-btn" onclick="answerQ('mc-q4',1,true,'mc-q4-r','mc-q4-n',3)"><span class="opt-letter">B</span>Medicaid (income-based eligibility for low-income families)</button>
+      <button class="opt-btn" onclick="answerQ('mc-q4',2,false,'mc-q4-r','mc-q4-n',3)"><span class="opt-letter">C</span>Medicare Part A (free because she has young children)</button>
+      <button class="opt-btn" onclick="answerQ('mc-q4',3,false,'mc-q4-r','mc-q4-n',3)"><span class="opt-letter">D</span>TRICARE (for low-income citizens)</button>
+    </div>
+    <div class="rationale" id="mc-q4-r"><h4>✅ Low Income + Non-Disabled + Not 65 = Medicaid Candidate</h4><p>At 32 years old, she does not qualify for Medicare (no age/disability/ESRD criteria). TRICARE is for military. Her low income and family situation make her a strong Medicaid candidate. Her children may also qualify for CHIP. This scenario tests the ability to match program to patient profile.</p></div>
+    <button class="next-btn" id="mc-q4-n" onclick="scrollToNext('mc-q5')">Next Question →</button>
+  </div>
+
+  <!-- MC Q5 -->
+  <div class="q-card analysis" id="mc-q5">
+    <div class="q-meta"><span class="q-tag analysis">Analysis</span><span class="q-num">Q5 of 20</span></div>
+    <div class="q-text">HIGHER ORDER: Why should a billing specialist NEVER assume a patient has Medicaid coverage without verifying eligibility on the date of service?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q5',0,false,'mc-q5-r','mc-q5-n',3)"><span class="opt-letter">A</span>Medicaid cards always have incorrect information</button>
+      <button class="opt-btn" onclick="answerQ('mc-q5',1,true,'mc-q5-r','mc-q5-n',3)"><span class="opt-letter">B</span>Medicaid eligibility is reassessed regularly and can change monthly — a patient may have had coverage last month but not today</button>
+      <button class="opt-btn" onclick="answerQ('mc-q5',2,false,'mc-q5-r','mc-q5-n',3)"><span class="opt-letter">C</span>Medicaid always denies claims without a prior authorization</button>
+      <button class="opt-btn" onclick="answerQ('mc-q5',3,false,'mc-q5-r','mc-q5-n',3)"><span class="opt-letter">D</span>Medicaid only covers services on specific days of the week</button>
+    </div>
+    <div class="rationale" id="mc-q5-r"><h4>✅ Medicaid Eligibility Can Change MONTHLY</h4><p>Unlike Medicare (which is stable year-to-year), Medicaid eligibility is tied to income and can be <strong>reassessed frequently</strong> — sometimes monthly. Patients may gain or lose eligibility based on changes in income, household size, or other criteria. <strong>Always verify Medicaid eligibility on the date of service</strong> using your state's real-time eligibility system. Billing without verification = potential denial with no recourse.</p></div>
+    <button class="next-btn" id="mc-q5-n" onclick="scrollToNext('mc-q6')">Next Question →</button>
+  </div>
+
+  <!-- CONCEPT: CHIP -->
+  <div class="concept-card pink">
+    <h3>👦 CHIP — Children's Health Insurance Program</h3>
+    <ul>
+      <li>Provides <strong>low-cost coverage to children</strong> in families who earn too much for Medicaid but can't afford private insurance</li>
+      <li><strong>Joint federal-state program</strong> (like Medicaid)</li>
+      <li>Income threshold varies by state — typically up to 200-300% FPL</li>
+      <li>Some states also cover <strong>pregnant women</strong> through CHIP</li>
+      <li>Benefits include: doctor visits, immunizations, prescriptions, dental, vision, hospital care</li>
+      <li>States may charge small premiums/copays for CHIP (unlike Medicaid)</li>
+    </ul>
+  </div>
+
+  <!-- MC Q6 -->
+  <div class="q-card" id="mc-q6">
+    <div class="q-meta"><span class="q-tag recognition">Recognition</span><span class="q-num">Q6 of 20</span></div>
+    <div class="q-text">CHIP is designed to cover children whose families:</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q6',0,false,'mc-q6-r','mc-q6-n',3)"><span class="opt-letter">A</span>Are on welfare and have zero income</button>
+      <button class="opt-btn" onclick="answerQ('mc-q6',1,true,'mc-q6-r','mc-q6-n',3)"><span class="opt-letter">B</span>Earn too much for Medicaid but cannot afford private insurance</button>
+      <button class="opt-btn" onclick="answerQ('mc-q6',2,false,'mc-q6-r','mc-q6-n',3)"><span class="opt-letter">C</span>Have employer-sponsored insurance but want additional coverage</button>
+      <button class="opt-btn" onclick="answerQ('mc-q6',3,false,'mc-q6-r','mc-q6-n',3)"><span class="opt-letter">D</span>Are military dependents</button>
+    </div>
+    <div class="rationale" id="mc-q6-r"><h4>✅ CHIP Bridges the Gap Between Medicaid and Private Insurance</h4><p>CHIP targets the <strong>"gap" population</strong>: families who earn slightly too much for Medicaid but still cannot afford marketplace insurance. It's the crucial bridge that prevents middle-low income children from being uninsured. Income thresholds vary by state (commonly 200-300% FPL).</p></div>
+    <button class="next-btn" id="mc-q6-n" onclick="scrollToNext('mc-q7')">Next Question →</button>
+  </div>
+
+  <!-- MC Q7 -->
+  <div class="q-card application" id="mc-q7">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q7 of 20</span></div>
+    <div class="q-scenario">A family of 4 earns $60,000/year. The children (ages 5 and 8) do not have insurance. The parents have employer coverage but cannot add children affordably. The state's Medicaid cutoff is at $35,000 for a family of 4.</div>
+    <div class="q-text">Which program should the children be referred to?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q7',0,false,'mc-q7-r','mc-q7-n',3)"><span class="opt-letter">A</span>Medicare — all children qualify if their parents have Medicare</button>
+      <button class="opt-btn" onclick="answerQ('mc-q7',1,true,'mc-q7-r','mc-q7-n',3)"><span class="opt-letter">B</span>CHIP — income is above Medicaid threshold but children are still uninsured</button>
+      <button class="opt-btn" onclick="answerQ('mc-q7',2,false,'mc-q7-r','mc-q7-n',3)"><span class="opt-letter">C</span>Medicaid — $60,000 income still qualifies in most states</button>
+      <button class="opt-btn" onclick="answerQ('mc-q7',3,false,'mc-q7-r','mc-q7-n',3)"><span class="opt-letter">D</span>TRICARE — for families with limited employer options</button>
+    </div>
+    <div class="rationale" id="mc-q7-r"><h4>✅ Over Medicaid Threshold → CHIP</h4><p>At $60,000 (above the $35,000 Medicaid limit), the family doesn't qualify for Medicaid. However, CHIP is designed exactly for this scenario — children in families who earn too much for Medicaid but are still uninsured. CHIP provides comprehensive pediatric coverage at low or no cost.</p></div>
+    <button class="next-btn" id="mc-q7-n" onclick="scrollToNext('mc-q8')">Next Question →</button>
+  </div>
+
+  <!-- MC Q8 -->
+  <div class="q-card understanding" id="mc-q8">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q8 of 20</span></div>
+    <div class="q-text">When a patient has BOTH Medicare and Medicaid (dual eligible), what is Medicaid's role?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q8',0,false,'mc-q8-r','mc-q8-n',3)"><span class="opt-letter">A</span>Medicaid pays first, then Medicare pays the remainder</button>
+      <button class="opt-btn" onclick="answerQ('mc-q8',1,false,'mc-q8-r','mc-q8-n',3)"><span class="opt-letter">B</span>Both pay simultaneously at 50% each</button>
+      <button class="opt-btn" onclick="answerQ('mc-q8',2,true,'mc-q8-r','mc-q8-n',3)"><span class="opt-letter">C</span>Medicare pays first; Medicaid is the payer of last resort, covering cost-sharing gaps</button>
+      <button class="opt-btn" onclick="answerQ('mc-q8',3,false,'mc-q8-r','mc-q8-n',3)"><span class="opt-letter">D</span>The provider chooses which to bill first</button>
+    </div>
+    <div class="rationale" id="mc-q8-r"><h4>✅ Dual Eligible = Medicare First, Medicaid Last Resort</h4><p>For <strong>dual eligible</strong> patients: <strong>Medicare ALWAYS pays first</strong>. Medicaid then pays some or all of the remaining cost-sharing (deductibles, copays, coinsurance) depending on the state's program. Medicaid is the "<strong>payer of last resort</strong>" — no other payer can require Medicaid to pay first. Billing Medicaid before Medicare is a major error.</p></div>
+    <button class="next-btn" id="mc-q8-n" onclick="scrollToNext('mc-q9')">Next Question →</button>
+  </div>
+
+  <!-- MC Q9 -->
+  <div class="q-card analysis" id="mc-q9">
+    <div class="q-meta"><span class="q-tag analysis">Analysis</span><span class="q-num">Q9 of 20</span></div>
+    <div class="q-text">A Medicaid patient visits your clinic. At the end of the visit, the front desk asks for the $25 copay listed on the card. The patient says she cannot afford it. Under Medicaid rules, what happens?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q9',0,false,'mc-q9-r','mc-q9-n',3)"><span class="opt-letter">A</span>The provider can deny service if the copay is not paid</button>
+      <button class="opt-btn" onclick="answerQ('mc-q9',1,false,'mc-q9-r','mc-q9-n',3)"><span class="opt-letter">B</span>The copay must be collected before any care is provided</button>
+      <button class="opt-btn" onclick="answerQ('mc-q9',2,true,'mc-q9-r','mc-q9-n',3)"><span class="opt-letter">C</span>The provider CANNOT deny services due to inability to pay a Medicaid copay — they must still provide care</button>
+      <button class="opt-btn" onclick="answerQ('mc-q9',3,false,'mc-q9-r','mc-q9-n',3)"><span class="opt-letter">D</span>The copay automatically becomes part of the insurance claim</button>
+    </div>
+    <div class="rationale" id="mc-q9-r"><h4>✅ Medicaid Copays Cannot Block Care</h4><p>Federal Medicaid rules prohibit providers from <strong>denying services to Medicaid patients who cannot pay copays</strong>. The provider may attempt to collect the copay, but cannot withhold care. This is a critical compliance point. The provider can document the uncollected copay but must still render services to the Medicaid beneficiary.</p></div>
+    <button class="next-btn" id="mc-q9-n" onclick="scrollToNext('mc-q10')">Next Question →</button>
+  </div>
+
+  <!-- MC Q10 -->
+  <div class="q-card understanding" id="mc-q10">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q10 of 20</span></div>
+    <div class="q-text">Medicaid managed care plans (Medicaid HMOs) differ from traditional Medicaid in that:</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q10',0,false,'mc-q10-r','mc-q10-n',3)"><span class="opt-letter">A</span>They are only available in states with large populations</button>
+      <button class="opt-btn" onclick="answerQ('mc-q10',1,true,'mc-q10-r','mc-q10-n',3)"><span class="opt-letter">B</span>The state contracts with a private managed care organization (MCO) to deliver Medicaid benefits, often with network restrictions and care coordination</button>
+      <button class="opt-btn" onclick="answerQ('mc-q10',2,false,'mc-q10-r','mc-q10-n',3)"><span class="opt-letter">C</span>They are funded entirely by the private sector without state involvement</button>
+      <button class="opt-btn" onclick="answerQ('mc-q10',3,false,'mc-q10-r','mc-q10-n',3)"><span class="opt-letter">D</span>Patients pay higher premiums under managed care Medicaid</button>
+    </div>
+    <div class="rationale" id="mc-q10-r"><h4>✅ Most States Use Medicaid Managed Care</h4><p>Most states now deliver Medicaid through <strong>Managed Care Organizations (MCOs)</strong> — private plans that contract with the state. Patients in Medicaid managed care must use the MCO's network and follow the plan's rules (similar to HMO). Billing goes to the MCO, not directly to the state Medicaid agency. This is increasingly common and CBCS-testable.</p></div>
+    <button class="next-btn" id="mc-q10-n" onclick="scrollToNext('mc-q11')">Next Question →</button>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-label">🔥 Advanced Government Program Questions</div><div class="divider-line"></div></div>
+
+  <!-- MC Q11-20: More questions -->
+  <div class="q-card" id="mc-q11">
+    <div class="q-meta"><span class="q-tag recognition">Recognition</span><span class="q-num">Q11 of 20</span></div>
+    <div class="q-text">The Veterans Affairs (VA) health system provides care to:</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q11',0,false,'mc-q11-r','mc-q11-n',3)"><span class="opt-letter">A</span>All government employees and their families</button>
+      <button class="opt-btn" onclick="answerQ('mc-q11',1,true,'mc-q11-r','mc-q11-n',3)"><span class="opt-letter">B</span>Eligible U.S. military veterans</button>
+      <button class="opt-btn" onclick="answerQ('mc-q11',2,false,'mc-q11-r','mc-q11-n',3)"><span class="opt-letter">C</span>Active duty military personnel only</button>
+      <button class="opt-btn" onclick="answerQ('mc-q11',3,false,'mc-q11-r','mc-q11-n',3)"><span class="opt-letter">D</span>Military retirees and their dependents (TRICARE covers this group)</button>
+    </div>
+    <div class="rationale" id="mc-q11-r"><h4>✅ VA = Veterans; TRICARE = Active Duty & Military Families</h4><p>The VA system serves <strong>eligible veterans</strong> (those who served and were honorably discharged). <strong>TRICARE</strong> serves active duty service members, National Guard/Reserve, retirees, and their families. These are distinct programs with separate billing systems — knowing the distinction matters for the CBCS.</p></div>
+    <button class="next-btn" id="mc-q11-n" onclick="scrollToNext('mc-q12')">Next Question →</button>
+  </div>
+
+  <div class="q-card application" id="mc-q12">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q12 of 20</span></div>
+    <div class="q-scenario">A patient presents with a Medicaid card from a neighboring state. She recently moved here but hasn't switched her Medicaid yet. Your state accepts Medicaid patients.</div>
+    <div class="q-text">What should the billing specialist do?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q12',0,false,'mc-q12-r','mc-q12-n',3)"><span class="opt-letter">A</span>Bill it — all Medicaid cards are accepted nationwide like Medicare</button>
+      <button class="opt-btn" onclick="answerQ('mc-q12',1,true,'mc-q12-r','mc-q12-n',3)"><span class="opt-letter">B</span>Verify eligibility — out-of-state Medicaid is generally NOT accepted by other states except in emergencies; patient likely needs to transfer enrollment</button>
+      <button class="opt-btn" onclick="answerQ('mc-q12',2,false,'mc-q12-r','mc-q12-n',3)"><span class="opt-letter">C</span>Treat it as commercial insurance and bill accordingly</button>
+      <button class="opt-btn" onclick="answerQ('mc-q12',3,false,'mc-q12-r','mc-q12-n',3)"><span class="opt-letter">D</span>Bill Medicare since she moved states</button>
+    </div>
+    <div class="rationale" id="mc-q12-r"><h4>✅ Medicaid Is NOT Portable Across State Lines</h4><p>Unlike Medicare (which is federal and accepted everywhere), <strong>Medicaid is state-specific</strong>. A patient with Medicaid in State A generally <strong>cannot use that coverage in State B</strong> for routine care (emergencies may be covered). When patients move, they must apply for Medicaid in their new state. This is a critical verification point that billing specialists must catch.</p></div>
+    <button class="next-btn" id="mc-q12-n" onclick="scrollToNext('mc-q13')">Next Question →</button>
+  </div>
+
+  <div class="q-card analysis" id="mc-q13">
+    <div class="q-meta"><span class="q-tag analysis">Analysis</span><span class="q-num">Q13 of 20</span></div>
+    <div class="q-text">A patient has Medicaid and is seen at a provider who does NOT accept Medicaid. What is the patient's financial responsibility?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q13',0,false,'mc-q13-r','mc-q13-n',3)"><span class="opt-letter">A</span>Medicaid automatically covers out-of-network providers at a reduced rate</button>
+      <button class="opt-btn" onclick="answerQ('mc-q13',1,true,'mc-q13-r','mc-q13-n',3)"><span class="opt-letter">B</span>The patient may be responsible for the full cost — Medicaid only pays enrolled providers</button>
+      <button class="opt-btn" onclick="answerQ('mc-q13',2,false,'mc-q13-r','mc-q13-n',3)"><span class="opt-letter">C</span>The provider must enroll in Medicaid retroactively to get paid</button>
+      <button class="opt-btn" onclick="answerQ('mc-q13',3,false,'mc-q13-r','mc-q13-n',3)"><span class="opt-letter">D</span>The state will pay the provider's full billed charges</button>
+    </div>
+    <div class="rationale" id="mc-q13-r"><h4>✅ Medicaid Only Pays Enrolled Participating Providers</h4><p>Medicaid will only reimburse providers who are <strong>enrolled in the Medicaid program</strong>. Non-participating providers are not covered (except emergencies). The patient may be left with a bill the provider cannot legally collect for Medicaid-covered services. Always verify provider enrollment status in Medicaid before rendering non-emergency services.</p></div>
+    <button class="next-btn" id="mc-q13-n" onclick="scrollToNext('mc-q14')">Next Question →</button>
+  </div>
+
+  <div class="q-card understanding" id="mc-q14">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q14 of 20</span></div>
+    <div class="q-text">Which government program provides insurance for pregnant women specifically who earn too much for Medicaid but need coverage assistance?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q14',0,false,'mc-q14-r','mc-q14-n',3)"><span class="opt-letter">A</span>Medicare Part D</button>
+      <button class="opt-btn" onclick="answerQ('mc-q14',1,true,'mc-q14-r','mc-q14-n',3)"><span class="opt-letter">B</span>CHIP — some states extend CHIP to cover pregnant women</button>
+      <button class="opt-btn" onclick="answerQ('mc-q14',2,false,'mc-q14-r','mc-q14-n',3)"><span class="opt-letter">C</span>TRICARE — for all women of childbearing age</button>
+      <button class="opt-btn" onclick="answerQ('mc-q14',3,false,'mc-q14-r','mc-q14-n',3)"><span class="opt-letter">D</span>VA benefits for women veterans only</button>
+    </div>
+    <div class="rationale" id="mc-q14-r"><h4>✅ CHIP Perinatal Programs for Pregnant Women</h4><p>Many states use CHIP funding to cover <strong>pregnant women</strong> who earn above the Medicaid income limit. This is called "CHIP Perinatal" or "unborn child" coverage in some states. Coverage typically includes prenatal care, labor and delivery, and postpartum care. The coverage ends after the baby is born (the baby may then qualify for Medicaid or CHIP).</p></div>
+    <button class="next-btn" id="mc-q14-n" onclick="scrollToNext('mc-q15')">Next Question →</button>
+  </div>
+
+  <div class="q-card" id="mc-q15">
+    <div class="q-meta"><span class="q-tag recognition">Recognition</span><span class="q-num">Q15 of 20</span></div>
+    <div class="q-text">Under Medicaid, which claim form is used for physician/outpatient services?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q15',0,true,'mc-q15-r','mc-q15-n',3)"><span class="opt-letter">A</span>CMS-1500</button>
+      <button class="opt-btn" onclick="answerQ('mc-q15',1,false,'mc-q15-r','mc-q15-n',3)"><span class="opt-letter">B</span>UB-04 (CMS-1450) for all Medicaid services</button>
+      <button class="opt-btn" onclick="answerQ('mc-q15',2,false,'mc-q15-r','mc-q15-n',3)"><span class="opt-letter">C</span>ADA Dental Claim Form</button>
+      <button class="opt-btn" onclick="answerQ('mc-q15',3,false,'mc-q15-r','mc-q15-n',3)"><span class="opt-letter">D</span>A special Medicaid-only state form</button>
+    </div>
+    <div class="rationale" id="mc-q15-r"><h4>✅ CMS-1500 for Physician Services; UB-04 for Hospitals</h4><p>Medicaid uses the same standard claim forms as Medicare: <strong>CMS-1500</strong> for physician/professional services and <strong>UB-04 (CMS-1450)</strong> for facility/hospital claims. Many states also accept electronic equivalents (837P for professional, 837I for institutional claims).</p></div>
+    <button class="next-btn" id="mc-q15-n" onclick="scrollToNext('mc-q16')">Next Question →</button>
+  </div>
+
+  <div class="q-card analysis" id="mc-q16">
+    <div class="q-meta"><span class="q-tag analysis">Analysis</span><span class="q-num">Q16 of 20</span></div>
+    <div class="q-text">HIGHER ORDER: A billing specialist in a clinic notes that 40% of their Medicaid patients are enrolled in a Medicaid HMO managed care plan. What OPERATIONAL change must the clinic make in how they bill these patients?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q16',0,false,'mc-q16-r','mc-q16-n',3)"><span class="opt-letter">A</span>Bill the state Medicaid agency directly for all patients</button>
+      <button class="opt-btn" onclick="answerQ('mc-q16',1,true,'mc-q16-r','mc-q16-n',3)"><span class="opt-letter">B</span>Bill the Medicaid MCO (HMO plan) rather than the state Medicaid agency, and follow the MCO's specific prior auth and referral rules</button>
+      <button class="opt-btn" onclick="answerQ('mc-q16',2,false,'mc-q16-r','mc-q16-n',3)"><span class="opt-letter">C</span>Treat them as uninsured since Medicaid HMO is a private plan</button>
+      <button class="opt-btn" onclick="answerQ('mc-q16',3,false,'mc-q16-r','mc-q16-n',3)"><span class="opt-letter">D</span>Bill Medicare first before the Medicaid HMO</button>
+    </div>
+    <div class="rationale" id="mc-q16-r"><h4>✅ Medicaid MCO = Bill the Plan, Not the State</h4><p>When patients are enrolled in a Medicaid Managed Care Organization (MCO), <strong>billing goes to the MCO</strong>, not the state Medicaid office. The clinic must also follow the MCO's rules for prior authorizations, referrals, and network requirements — which may differ from traditional Medicaid. This requires maintaining separate billing relationships and procedures for each MCO.</p></div>
+    <button class="next-btn" id="mc-q16-n" onclick="scrollToNext('mc-q17')">Next Question →</button>
+  </div>
+
+  <div class="q-card understanding" id="mc-q17">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q17 of 20</span></div>
+    <div class="q-text">What is the Federal Poverty Level (FPL) and why does it matter for Medicaid?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q17',0,false,'mc-q17-r','mc-q17-n',3)"><span class="opt-letter">A</span>The FPL is Medicare's deductible benchmark — patients below it pay nothing</button>
+      <button class="opt-btn" onclick="answerQ('mc-q17',1,true,'mc-q17-r','mc-q17-n',3)"><span class="opt-letter">B</span>The FPL is an income benchmark set by the government — Medicaid eligibility is often set as a percentage of FPL (e.g., up to 138% FPL for ACA expansion)</button>
+      <button class="opt-btn" onclick="answerQ('mc-q17',2,false,'mc-q17-r','mc-q17-n',3)"><span class="opt-letter">C</span>The FPL determines whether patients owe a Medicare premium</button>
+      <button class="opt-btn" onclick="answerQ('mc-q17',3,false,'mc-q17-r','mc-q17-n',3)"><span class="opt-letter">D</span>The FPL is only relevant for CHIP, not Medicaid</button>
+    </div>
+    <div class="rationale" id="mc-q17-r"><h4>✅ FPL Is the Income Yardstick for Medicaid</h4><p>The Federal Poverty Level (FPL) is updated annually by HHS. Medicaid eligibility is expressed as a <strong>percentage of FPL</strong>. The ACA expanded Medicaid in participating states to adults earning up to <strong>138% FPL</strong>. States may set their own higher thresholds for children and pregnant women. Understanding FPL is fundamental to Medicaid eligibility screening.</p></div>
+    <button class="next-btn" id="mc-q17-n" onclick="scrollToNext('mc-q18')">Next Question →</button>
+  </div>
+
+  <div class="q-card application" id="mc-q18">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q18 of 20</span></div>
+    <div class="q-scenario">A nursing home resident, age 78, has Medicare and Medicaid. She needs a long-term care bed for 6 months following a stroke. Medicare has paid for 100 days of SNF care. What happens after day 100?</div>
+    <div class="q-text">Which program covers the long-term nursing home stay beyond day 100?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q18',0,false,'mc-q18-r','mc-q18-n',3)"><span class="opt-letter">A</span>Medicare continues to pay beyond day 100 for nursing facilities</button>
+      <button class="opt-btn" onclick="answerQ('mc-q18',1,true,'mc-q18-r','mc-q18-n',3)"><span class="opt-letter">B</span>Medicaid — it covers long-term custodial nursing home care when the patient meets financial eligibility requirements</button>
+      <button class="opt-btn" onclick="answerQ('mc-q18',2,false,'mc-q18-r','mc-q18-n',3)"><span class="opt-letter">C</span>The patient pays privately until she exhausts savings, then Medicaid may apply (spend-down)</button>
+      <button class="opt-btn" onclick="answerQ('mc-q18',3,false,'mc-q18-r','mc-q18-n',3)"><span class="opt-letter">D</span>Medigap covers all costs after Medicare stops</button>
+    </div>
+    <div class="rationale" id="mc-q18-r"><h4>✅ Medicare Covers 100 Days; Medicaid Covers Long-Term Custodial Care</h4><p>This is a critical real-world distinction: <strong>Medicare covers skilled nursing up to 100 days</strong>. After that, for patients who qualify, <strong>Medicaid covers long-term custodial nursing home care</strong>. Patients must meet Medicaid financial eligibility (including "spend-down" of assets in many states). This is why Medicaid is the primary payer for nursing home stays nationwide.</p></div>
+    <button class="next-btn" id="mc-q18-n" onclick="scrollToNext('mc-q19')">Next Question →</button>
+  </div>
+
+  <div class="q-card analysis" id="mc-q19">
+    <div class="q-meta"><span class="q-tag analysis">Analysis</span><span class="q-num">Q19 of 20</span></div>
+    <div class="q-text">A patient's Medicaid was active last month but has been terminated this month. The front desk did NOT verify eligibility and the physician provided services. The claim is denied. What is the BEST next step?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q19',0,false,'mc-q19-r','mc-q19-n',3)"><span class="opt-letter">A</span>Write off the entire amount immediately</button>
+      <button class="opt-btn" onclick="answerQ('mc-q19',1,false,'mc-q19-r','mc-q19-n',3)"><span class="opt-letter">B</span>Bill the patient the full amount immediately</button>
+      <button class="opt-btn" onclick="answerQ('mc-q19',2,true,'mc-q19-r','mc-q19-n',3)"><span class="opt-letter">C</span>Investigate whether Medicaid eligibility can be restored retroactively, appeal the denial, check if other coverage exists, then determine patient responsibility</button>
+      <button class="opt-btn" onclick="answerQ('mc-q19',3,false,'mc-q19-r','mc-q19-n',3)"><span class="opt-letter">D</span>Re-submit the claim to Medicare as primary</button>
+    </div>
+    <div class="rationale" id="mc-q19-r"><h4>✅ Systematic Approach to Medicaid Denial</h4><p>Don't immediately write off or bill the patient. Steps: (1) Investigate whether Medicaid eligibility was retroactively terminated or can be reinstated. (2) Check if a Medicaid appeal is possible. (3) Determine if other coverage exists. (4) Only if no coverage can be established, assess patient responsibility — but note Medicaid rules may limit what you can collect. The error was the missed eligibility verification — now it requires damage control.</p></div>
+    <button class="next-btn" id="mc-q19-n" onclick="scrollToNext('mc-q20')">Next Question →</button>
+  </div>
+
+  <div class="q-card analysis" id="mc-q20">
+    <div class="q-meta"><span class="q-tag analysis">Analysis</span><span class="q-num">Q20 of 20</span></div>
+    <div class="q-text">HIGHER ORDER: Why is it a compliance violation to bill Medicaid FIRST when a patient has both Medicaid and commercial insurance?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('mc-q20',0,false,'mc-q20-r','mc-q20-n',3)"><span class="opt-letter">A</span>Commercial plans always pay more than Medicaid</button>
+      <button class="opt-btn" onclick="answerQ('mc-q20',1,true,'mc-q20-r','mc-q20-n',3)"><span class="opt-letter">B</span>Federal law (Medicaid Third Party Liability) requires all other insurance to be exhausted before Medicaid pays — billing Medicaid first violates TPL rules and could be considered fraud</button>
+      <button class="opt-btn" onclick="answerQ('mc-q20',2,false,'mc-q20-r','mc-q20-n',3)"><span class="opt-letter">C</span>Medicaid prefers to pay first to get the best rate</button>
+      <button class="opt-btn" onclick="answerQ('mc-q20',3,false,'mc-q20-r','mc-q20-n',3)"><span class="opt-letter">D</span>It is only a violation in states with Medicaid HMOs</button>
+    </div>
+    <div class="rationale" id="mc-q20-r"><h4>✅ Third Party Liability (TPL) Law Requires Medicaid Last</h4><p>Federal <strong>Medicaid Third Party Liability (TPL)</strong> rules mandate that when a patient has other insurance, that insurance must be billed and exhausted BEFORE Medicaid is billed. Billing Medicaid first when other coverage exists can be considered <strong>Medicaid fraud</strong>, resulting in federal penalties, repayment demands, and exclusion from the program. This is a critical compliance concept.</p></div>
+    <button class="next-btn" id="mc-q20-n" onclick="showSectionComplete(3)">🎉 Section Complete!</button>
+  </div>
+
+  <div id="section-complete-3" style="display:none">
+    <div style="background:linear-gradient(135deg,#dcfce7,#bbf7d0);border-radius:20px;padding:28px;text-align:center;margin-top:20px">
+      <div style="font-size:3rem;margin-bottom:12px">🏅</div>
+      <h3 style="font-family:'Sora',sans-serif;color:#14532d;margin-bottom:8px">Medicaid Mastery Complete!</h3>
+      <p style="color:#374151;margin-bottom:16px">Outstanding! Now tackle the High-Yield CBCS concepts — the financial terms every specialist must know!</p>
+      <button onclick="showTab(4)" style="background:linear-gradient(135deg,#059669,#0d9488);color:#fff;border:none;border-radius:10px;padding:14px 28px;font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;cursor:pointer">High-Yield CBCS Concepts →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TAB 5: HIGH-YIELD CBCS CONCEPTS -->
+<!-- ============================================================ -->
+<section class="tab-section" id="tab-4">
+  <div class="section-hero" style="background:linear-gradient(135deg,#7c3aed,#be185d)">
+    <h2>⚡ High-Yield CBCS Concepts</h2>
+    <p>The financial and operational terms you MUST know cold. Brief definition → many questions → every time.</p>
+    <div class="hero-icon">💎</div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>High-Yield Progress</span><span id="prog-4">0 / 25 questions</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill-4" style="width:0%"></div></div>
+  </div>
+
+  <!-- CONCEPT: Financial Terms -->
+  <div class="concept-card pink">
+    <h3>💰 Core Financial Terms — Know These COLD</h3>
+    <table class="mini-table">
+      <tr><th>Term</th><th>Definition</th><th>CBCS Key Point</th></tr>
+      <tr><td><strong>Premium</strong></td><td>Monthly cost of insurance policy</td><td>Paid regardless of service use</td></tr>
+      <tr><td><strong>Deductible</strong></td><td>Annual amount patient pays before insurance pays</td><td>Part A = per benefit period; Part B = annual</td></tr>
+      <tr><td><strong>Copay</strong></td><td>Fixed amount per visit/service</td><td>Usually collected at time of service</td></tr>
+      <tr><td><strong>Coinsurance</strong></td><td>Patient's % share after deductible</td><td>Medicare Part B = 20% patient, 80% Medicare</td></tr>
+      <tr><td><strong>Out-of-Pocket Maximum</strong></td><td>Annual cap on patient spending</td><td>After this, insurance pays 100%</td></tr>
+      <tr><td><strong>Contractual Write-off</strong></td><td>Difference between billed and contracted amount</td><td>Cannot be billed to patient (par provider)</td></tr>
+      <tr><td><strong>Grace Period</strong></td><td>Time after premium due before policy lapses</td><td>Typically 30-90 days depending on plan</td></tr>
+    </table>
+  </div>
+
+  <!-- HY Q1 -->
+  <div class="q-card" id="hy-q1">
+    <div class="q-meta"><span class="q-tag recognition">Recognition</span><span class="q-num">Q1 of 25</span></div>
+    <div class="q-text">A patient has met her annual deductible. Her plan pays 80% and she pays 20%. This patient cost-sharing arrangement is called:</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('hy-q1',0,false,'hy-q1-r','hy-q1-n',4)"><span class="opt-letter">A</span>Copay</button>
+      <button class="opt-btn" onclick="answerQ('hy-q1',1,true,'hy-q1-r','hy-q1-n',4)"><span class="opt-letter">B</span>Coinsurance</button>
+      <button class="opt-btn" onclick="answerQ('hy-q1',2,false,'hy-q1-r','hy-q1-n',4)"><span class="opt-letter">C</span>Deductible</button>
+      <button class="opt-btn" onclick="answerQ('hy-q1',3,false,'hy-q1-r','hy-q1-n',4)"><span class="opt-letter">D</span>Premium</button>
+    </div>
+    <div class="rationale" id="hy-q1-r"><h4>✅ 80/20 Split After Deductible = Coinsurance</h4><p><strong>Coinsurance</strong> is the percentage split between insurance and patient AFTER the deductible is met. Classic Medicare: 80% Medicare, 20% patient. A copay is a flat dollar amount (e.g., $25) — not a percentage. These two terms are frequently confused and are heavily tested.</p></div>
+    <button class="next-btn" id="hy-q1-n" onclick="scrollToNext('hy-q2')">Next Question →</button>
+  </div>
+
+  <!-- HY Q2 -->
+  <div class="q-card understanding" id="hy-q2">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q2 of 25</span></div>
+    <div class="q-text">A patient has spent $7,500 out-of-pocket this year. Her plan's out-of-pocket maximum is $7,500. She now needs another service costing $2,000. How much does she owe?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('hy-q2',0,false,'hy-q2-r','hy-q2-n',4)"><span class="opt-letter">A</span>$2,000 — deductible still applies</button>
+      <button class="opt-btn" onclick="answerQ('hy-q2',1,false,'hy-q2-r','hy-q2-n',4)"><span class="opt-letter">B</span>$400 (20% coinsurance)</button>
+      <button class="opt-btn" onclick="answerQ('hy-q2',2,true,'hy-q2-r','hy-q2-n',4)"><span class="opt-letter">C</span>$0 — she has hit her out-of-pocket maximum; insurance pays 100% for the rest of the year</button>
+      <button class="opt-btn" onclick="answerQ('hy-q2',3,false,'hy-q2-r','hy-q2-n',4)"><span class="opt-letter">D</span>Her copay only ($25)</button>
+    </div>
+    <div class="rationale" id="hy-q2-r"><h4>✅ Out-of-Pocket Maximum = Insurance Pays 100% After</h4><p>Once a patient reaches their <strong>out-of-pocket maximum</strong>, the insurance plan pays <strong>100% of covered services</strong> for the remainder of the plan year. No deductibles, no copays, no coinsurance until the year resets. This is one of the most patient-friendly protections in the ACA. Important for billing: you still bill insurance, you just don't collect from the patient.</p></div>
+    <button class="next-btn" id="hy-q2-n" onclick="scrollToNext('hy-q3')">Next Question →</button>
+  </div>
+
+  <!-- HY Q3 -->
+  <div class="q-card application" id="hy-q3">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q3 of 25</span></div>
+    <div class="q-scenario">A provider bills $500 for a procedure. The contracted fee schedule allows $350. The patient's coinsurance is 20%. The deductible has been met.</div>
+    <div class="q-text">What is the CONTRACTUAL WRITE-OFF amount?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('hy-q3',0,false,'hy-q3-r','hy-q3-n',4)"><span class="opt-letter">A</span>$70 (20% of $350)</button>
+      <button class="opt-btn" onclick="answerQ('hy-q3',1,true,'hy-q3-r','hy-q3-n',4)"><span class="opt-letter">B</span>$150 (billed $500 minus contracted $350)</button>
+      <button class="opt-btn" onclick="answerQ('hy-q3',2,false,'hy-q3-r','hy-q3-n',4)"><span class="opt-letter">C</span>$280 (80% of contracted rate)</button>
+      <button class="opt-btn" onclick="answerQ('hy-q3',3,false,'hy-q3-r','hy-q3-n',4)"><span class="opt-letter">D</span>$500 (full billed amount if claim denied)</button>
+    </div>
+    <div class="rationale" id="hy-q3-r"><h4>✅ Write-Off = Billed Minus Contracted ($150)</h4><p>Contractual write-off = <strong>$500 billed - $350 contracted = $150</strong>. This $150 cannot be billed to the patient. From the contracted $350: insurance pays 80% = $280; patient pays 20% = $70. Provider receives: $280 (insurance) + $70 (patient) = $350 total. Write-off = $150. This math model appears repeatedly on the CBCS!</p></div>
+    <button class="next-btn" id="hy-q3-n" onclick="scrollToNext('hy-q4')">Next Question →</button>
+  </div>
+
+  <!-- CONCEPT: Authorization & Referral -->
+  <div class="concept-card teal">
+    <h3>📋 Prior Authorization vs. Referral</h3>
+    <table class="mini-table">
+      <tr><th>Term</th><th>What It Is</th><th>Required When</th></tr>
+      <tr><td><strong>Prior Authorization (PA)</strong></td><td>Advance approval from insurer that a service is covered</td><td>Certain procedures, DME, specialist visits (plan-specific)</td></tr>
+      <tr><td><strong>Referral</strong></td><td>Physician order to see a specialist</td><td>HMO and some POS plans — PCP must issue</td></tr>
+      <tr><td><strong>Medical Necessity</strong></td><td>Service must be clinically appropriate for condition</td><td>Required for ALL insurance coverage</td></tr>
+    </table>
+    <div class="warning-box" style="margin-top:10px">
+      <h4>⚠️ PA ≠ Guarantee of Payment! Prior auth means the service is "approved" — it does NOT guarantee full payment if coding or documentation fails to support medical necessity.</h4>
+    </div>
+  </div>
+
+  <!-- HY Q4 -->
+  <div class="q-card understanding" id="hy-q4">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q4 of 25</span></div>
+    <div class="q-text">Prior authorization (PA) is BEST described as:</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('hy-q4',0,false,'hy-q4-r','hy-q4-n',4)"><span class="opt-letter">A</span>A physician's order for a lab test</button>
+      <button class="opt-btn" onclick="answerQ('hy-q4',1,false,'hy-q4-r','hy-q4-n',4)"><span class="opt-letter">B</span>A referral from a PCP to a specialist</button>
+      <button class="opt-btn" onclick="answerQ('hy-q4',2,true,'hy-q4-r','hy-q4-n',4)"><span class="opt-letter">C</span>Advance approval from an insurance plan confirming a service or procedure is covered under the patient's plan</button>
+      <button class="opt-btn" onclick="answerQ('hy-q4',3,false,'hy-q4-r','hy-q4-n',4)"><span class="opt-letter">D</span>A form signed by the patient authorizing treatment</button>
+    </div>
+    <div class="rationale" id="hy-q4-r"><h4>✅ PA = Insurance Pre-Approval for Services</h4><p>Prior authorization is obtained from the <strong>insurance company</strong> (not the patient, not the physician) BEFORE the service is rendered. The insurer reviews the medical necessity of the requested service and either approves, modifies, or denies it. PA must be obtained before the service — retroactive authorization requests are often denied.</p></div>
+    <button class="next-btn" id="hy-q4-n" onclick="scrollToNext('hy-q5')">Next Question →</button>
+  </div>
+
+  <!-- HY Q5 -->
+  <div class="q-card application" id="hy-q5">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q5 of 25</span></div>
+    <div class="q-scenario">A physician performs a surgical procedure. The office had obtained prior authorization from the insurance company. The claim is submitted and then denied for "lack of medical necessity."</div>
+    <div class="q-text">Is prior authorization a guarantee of payment?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('hy-q5',0,false,'hy-q5-r','hy-q5-n',4)"><span class="opt-letter">A</span>Yes — once PA is obtained, payment is guaranteed by contract</button>
+      <button class="opt-btn" onclick="answerQ('hy-q5',1,true,'hy-q5-r','hy-q5-n',4)"><span class="opt-letter">B</span>No — PA confirms the service may be covered, but payment still depends on medical necessity documentation, correct coding, and claim accuracy</button>
+      <button class="opt-btn" onclick="answerQ('hy-q5',2,false,'hy-q5-r','hy-q5-n',4)"><span class="opt-letter">C</span>Yes — PA denial is the only basis for non-payment after authorization</button>
+      <button class="opt-btn" onclick="answerQ('hy-q5',3,false,'hy-q5-r','hy-q5-n',4)"><span class="opt-letter">D</span>Only if the PA was obtained at least 5 business days in advance</button>
+    </div>
+    <div class="rationale" id="hy-q5-r"><h4>✅ PA ≠ Guarantee — Critical CBCS Concept!</h4><p>Prior authorization is <strong>NOT a guarantee of payment</strong>. The insurer can still deny the claim after the fact if: (1) medical necessity is not adequately documented, (2) coding doesn't match what was authorized, (3) the service performed differs from what was approved, or (4) other claim errors exist. PA is a necessary but not sufficient condition for payment.</p></div>
+    <button class="next-btn" id="hy-q5-n" onclick="scrollToNext('hy-q6')">Next Question →</button>
+  </div>
+
+  <!-- CONCEPT: EOB -->
+  <div class="concept-card amber">
+    <h3>📄 EOB — Explanation of Benefits</h3>
+    <p>An <strong>Explanation of Benefits (EOB)</strong> is a document sent by the insurer after a claim is processed. It shows:</p>
+    <ul style="margin-top:8px;padding-left:18px;font-size:0.9rem;line-height:1.7">
+      <li><strong>Services billed</strong> — what the provider charged</li>
+      <li><strong>Amount allowed</strong> — the contracted rate</li>
+      <li><strong>Amount paid</strong> — what insurance paid</li>
+      <li><strong>Patient responsibility</strong> — deductible, copay, coinsurance owed</li>
+      <li><strong>Denial reason</strong> — remark codes explaining any non-payment</li>
+    </ul>
+    <div class="highlight-box" style="margin-top:10px">
+      <h4>⚠️ An EOB is NOT a bill! It is an informational statement. The actual bill comes from the provider.</h4>
+    </div>
+  </div>
+
+  <!-- HY Q6 -->
+  <div class="q-card" id="hy-q6">
+    <div class="q-meta"><span class="q-tag recognition">Recognition</span><span class="q-num">Q6 of 25</span></div>
+    <div class="q-text">An EOB (Explanation of Benefits) is sent by:</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('hy-q6',0,false,'hy-q6-r','hy-q6-n',4)"><span class="opt-letter">A</span>The provider's billing department to the patient</button>
+      <button class="opt-btn" onclick="answerQ('hy-q6',1,true,'hy-q6-r','hy-q6-n',4)"><span class="opt-letter">B</span>The insurance company to the patient (and remittance advice to the provider)</button>
+      <button class="opt-btn" onclick="answerQ('hy-q6',2,false,'hy-q6-r','hy-q6-n',4)"><span class="opt-letter">C</span>The patient to the provider explaining why they cannot pay</button>
+      <button class="opt-btn" onclick="answerQ('hy-q6',4,false,'hy-q6-r','hy-q6-n',4)"><span class="opt-letter">D</span>CMS to all Medicare providers monthly</button>
+    </div>
+    <div class="rationale" id="hy-q6-r"><h4>✅ EOB Comes from the Insurer</h4><p>The <strong>insurance company</strong> sends an EOB to the patient after processing a claim. The provider receives a corresponding document called an <strong>Explanation of Payment (EOP) or Remittance Advice (RA)</strong>, which shows claim adjudication details. The EOB is NOT a bill — it's an explanation. Patients often confuse EOBs with bills.</p></div>
+    <button class="next-btn" id="hy-q6-n" onclick="scrollToNext('hy-q7')">Next Question →</button>
+  </div>
+
+  <!-- HY Q7 -->
+  <div class="q-card understanding" id="hy-q7">
+    <div class="q-meta"><span class="q-tag understanding">Understanding</span><span class="q-num">Q7 of 25</span></div>
+    <div class="q-text">A patient calls upset, saying she received a document from her insurance company showing she owes $150 for her last visit. She says "I paid my copay — why am I getting a bill?" What document is she likely describing?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('hy-q7',0,false,'hy-q7-r','hy-q7-n',4)"><span class="opt-letter">A</span>A new claim submission</button>
+      <button class="opt-btn" onclick="answerQ('hy-q7',1,true,'hy-q7-r','hy-q7-n',4)"><span class="opt-letter">B</span>An EOB — which is informational (not a bill), showing remaining deductible or coinsurance she still owes</button>
+      <button class="opt-btn" onclick="answerQ('hy-q7',2,false,'hy-q7-r','hy-q7-n',4)"><span class="opt-letter">C</span>A prior authorization denial letter</button>
+      <button class="opt-btn" onclick="answerQ('hy-q7',3,false,'hy-q7-r','hy-q7-n',4)"><span class="opt-letter">D</span>A remittance advice from her physician</button>
+    </div>
+    <div class="rationale" id="hy-q7-r"><h4>✅ Common Patient Confusion — EOB vs. Bill</h4><p>She likely received an <strong>EOB</strong> — not a bill. The EOB shows her remaining financial responsibility (unpaid deductible or coinsurance beyond her copay). The <strong>actual bill</strong> will come from the provider's billing department separately. Part of the billing specialist's role is educating patients that EOBs are informational documents, not payment demands.</p></div>
+    <button class="next-btn" id="hy-q7-n" onclick="scrollToNext('hy-q8')">Next Question →</button>
+  </div>
+
+  <!-- CONCEPT: COB -->
+  <div class="concept-card">
+    <h3>⚖️ Coordination of Benefits (COB)</h3>
+    <p>COB rules determine which insurance pays first (primary) and which pays second (secondary) when a patient has multiple coverages.</p>
+    <table class="mini-table" style="margin-top:10px">
+      <tr><th>Situation</th><th>Primary</th><th>Secondary</th></tr>
+      <tr><td>Medicare + Medigap</td><td>Medicare</td><td>Medigap</td></tr>
+      <tr><td>Medicare + Medicaid</td><td>Medicare</td><td>Medicaid</td></tr>
+      <tr><td>Medicare + Employer (20+ employees)</td><td>Employer plan</td><td>Medicare</td></tr>
+      <tr><td>Medicare + Employer (&lt;20 employees)</td><td>Medicare</td><td>Employer plan</td></tr>
+      <tr><td>Two commercial plans — dependent child</td><td>Birthday rule: parent whose birthday falls first in year</td><td>Other parent's plan</td></tr>
+      <tr><td>Medicaid + any other insurance</td><td>Any other insurance</td><td>Medicaid (always last)</td></tr>
+    </table>
+  </div>
+
+  <!-- HY Q8 -->
+  <div class="q-card application" id="hy-q8">
+    <div class="q-meta"><span class="q-tag application">Application</span><span class="q-num">Q8 of 25</span></div>
+    <div class="q-scenario">A child is covered by both parents' insurance plans. Dad's birthday is March 15. Mom's birthday is July 22. The child has a claim.</div>
+    <div class="q-text">Which plan is PRIMARY under the Birthday Rule?</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('hy-q8',0,true,'hy-q8-r','hy-q8-n',4)"><span class="opt-letter">A</span>Dad's plan — his birthday (March) falls earlier in the year than Mom's (July)</button>
+      <button class="opt-btn" onclick="answerQ('hy-q8',1,false,'hy-q8-r','hy-q8-n',4)"><span class="opt-letter">B</span>Mom's plan — mothers are always primary for dependent children</button>
+      <button class="opt-btn" onclick="answerQ('hy-q8',2,false,'hy-q8-r','hy-q8-n',4)"><span class="opt-letter">C</span>The child chooses which plan is primary</button>
+      <button class="opt-btn" onclick="answerQ('hy-q8',3,false,'hy-q8-r','hy-q8-n',4)"><span class="opt-letter">D</span>The plan with the higher coverage limit is primary</button>
+    </div>
+    <div class="rationale" id="hy-q8-r"><h4>✅ Birthday Rule: Earlier Birthday Month = Primary Plan</h4><p>The <strong>Birthday Rule</strong> applies when a dependent child is covered by both parents' plans. The plan of the parent whose <strong>birthday falls earliest in the calendar year</strong> (by month and day, not year of birth) is primary. March 15 (Dad) comes before July 22 (Mom) → Dad's plan is primary. Mom's plan is secondary.</p></div>
+    <button class="next-btn" id="hy-q8-n" onclick="scrollToNext('hy-q9')">Next Question →</button>
+  </div>
+
+  <!-- HY Q9 -->
+  <div class="q-card analysis" id="hy-q9">
+    <div class="q-meta"><span class="q-tag analysis">Analysis</span><span class="q-num">Q9 of 25</span></div>
+    <div class="q-text">When the secondary insurance pays, the patient's balance AFTER secondary payment is usually:</div>
+    <div class="options">
+      <button class="opt-btn" onclick="answerQ('hy-q9',0,false,'hy-q9-r','hy-q9-n',4)"><span class="opt-letter">A</span>The full billed amount — secondary only covers copays</button>
+      <button class="opt-btn" onclick="answerQ('hy-q9',1,false,'hy-q9-r','hy-q9-n',4)"><span class="opt-letter">B</span>Always zero — two insurances always covers everything</button>
+      <button class="opt-btn
